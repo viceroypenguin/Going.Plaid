@@ -24,6 +24,12 @@ public enum Form1099Type
 	Form1099TypeK,
 
 	/// <summary>
+	/// 
+	/// </summary>
+	[EnumMember(Value = "FORM_1099_TYPE_NEC")]
+	Form1099TypeNec,
+
+	/// <summary>
 	/// <para>Catch-all for unknown values returned by Plaid. If you encounter this, please check if there is a later version of the Going.Plaid library.</para>
 	/// </summary>
 	[EnumMember(Value = "undefined")]

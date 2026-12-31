@@ -104,7 +104,7 @@ public record BankTransfer
 	/// <para>Plaid's unique identifier for the origination account that was used for this transfer.</para>
 	/// </summary>
 	[JsonPropertyName("origination_account_id")]
-	public string OriginationAccountId { get; init; } = default!;
+	public string? OriginationAccountId { get; init; } = default!;
 
 	/// <summary>
 	/// <para>Indicates the direction of the transfer: <c>outbound</c> for API-initiated transfers, or <c>inbound</c> for payments received by the FBO account.</para>

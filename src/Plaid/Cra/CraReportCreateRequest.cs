@@ -12,7 +12,7 @@ public partial class CraReportCreateRequest : RequestBase
 	public string UserId { get; set; } = default!;
 
 	/// <summary>
-	/// <para>The Plaid Check products, versions, and options to generate for the report.</para>
+	/// <para>The Plaid Check products, versions, and options to generate for the report. <c>cra_base_report</c>, <c>cra_home_lending_voa</c>, <c>cra_prism</c>, and <c>cra_ultrafico</c> require a <c>scope</c> of <c>CLIENT_USER</c>.</para>
 	/// </summary>
 	[JsonPropertyName("products")]
 	public IReadOnlyList<Entity.CraReportProduct> Products { get; set; } = default!;
@@ -24,12 +24,13 @@ public partial class CraReportCreateRequest : RequestBase
 	public Entity.CraReportScope Scope { get; set; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>The stage in the credit or other eligibility decisioning lifecycle for which a given report will be utilized.</para>
 	/// </summary>
 	[JsonPropertyName("decision_stage")]
 	public Entity.CraReportDecisionStage DecisionStage { get; set; } = default!;
 
 	/// <summary>
+	/// <para>Required when the report scope is <c>PLAID_NETWORK</c> or <c>CLIENT_USER</c>.</para>
 	/// <para>Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the <c>decision_stage</c>.</para>
 	/// <para><c>EXTENSION_OF_CREDIT</c>: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).</para>
 	/// <para><c>LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING</c>: For a legitimate business need in connection with a business transaction initiated by the consumer primarily for personal, family, or household purposes in connection with a property rental assessment pursuant to FCRA Section 604(a)(3)(F)(i).</para>
@@ -40,7 +41,7 @@ public partial class CraReportCreateRequest : RequestBase
 	/// <para><c>INSURANCE_UNDERWRITING</c>: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).</para>
 	/// </summary>
 	[JsonPropertyName("consumer_report_permissible_purpose")]
-	public Entity.ConsumerReportPermissiblePurpose ConsumerReportPermissiblePurpose { get; set; } = default!;
+	public Entity.ConsumerReportPermissiblePurpose? ConsumerReportPermissiblePurpose { get; set; } = default!;
 
 	/// <summary>
 	/// <para>Client-generated identifier, which can be used by lenders to track loan applications.</para>

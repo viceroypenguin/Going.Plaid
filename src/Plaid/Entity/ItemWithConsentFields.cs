@@ -78,13 +78,13 @@ public record ItemWithConsentFields
 	public Entity.ItemWithConsentFieldsUpdateTypeEnum? UpdateType { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The <c>item_id</c> of the Item that was created alongside this one in a single Link session. Only present for Items created in a hybrid Link flow that produces separate Plaid Inc and Plaid Check items; <c>null</c> for every other Item.</para>
+	/// <para>The <c>item_id</c> of the Item paired with this one. This is either the Item created alongside it when a single Link session used both Plaid Inc and Plaid Check products, or the Plaid Check Item created when Plaid Check products were added to an existing Plaid Inc Item through update mode (see <a href="https://plaid.com/docs/check/add-to-app/#using-plaid-check-products-alongside-plaid-products">Using Plaid Check products alongside Plaid products</a>). For a Plaid Inc Item, this is the paired Plaid Check Item, and the reverse for a Plaid Check Item. The field is omitted for Items that have no paired Item. It is also omitted if Plaid cannot look up the paired Item at request time, so do not treat its absence as proof that an Item is unpaired.</para>
 	/// </summary>
 	[JsonPropertyName("paired_item_id")]
 	public string? PairedItemId { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The date and time when the Item was created, in <a href="https://wikipedia.org/wiki/ISO_8601">ISO 8601</a> format.</para>
+	/// <para>The date and time when the Item was created, in <a href="https://wikipedia.org/wiki/ISO_8601">ISO 8601</a> format. This field is omitted if your Plaid client is not enabled to receive the <c>consented_use_cases</c> and <c>consented_data_scopes</c> fields on <c>/item/get</c>.</para>
 	/// </summary>
 	[JsonPropertyName("created_at")]
 	public DateTimeOffset? CreatedAt { get; init; } = default!;

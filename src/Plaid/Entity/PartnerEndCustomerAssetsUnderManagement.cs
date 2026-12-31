@@ -12,7 +12,7 @@ public class PartnerEndCustomerAssetsUnderManagement
 	public decimal Amount { get; set; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>The ISO-4217 currency code. Only <c>USD</c> is supported.</para>
 	/// </summary>
 	[JsonPropertyName("iso_currency_code")]
 	public string IsoCurrencyCode { get; set; } = default!;

@@ -18,13 +18,13 @@ public record PhysicalDocumentExtractedDataAnalysis
 	public Entity.DocumentDateOfBirthMatchCode DateOfBirth { get; init; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>A description of whether the associated document was expired when the verification was performed.</para>
 	/// </summary>
 	[JsonPropertyName("expiration_date")]
 	public Entity.ExpirationDate ExpirationDate { get; init; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>A binary match indicator specifying whether the country that issued the provided document matches the country that the user separately provided to Plaid.</para>
 	/// </summary>
 	[JsonPropertyName("issuing_country")]
 	public Entity.IssuingCountry IssuingCountry { get; init; } = default!;

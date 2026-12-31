@@ -6,7 +6,7 @@ namespace Going.Plaid.Entity;
 public class TransferWireDetails
 {
 	/// <summary>
-	/// <para>Additional information from the wire originator to the beneficiary. Max 140 characters.</para>
+	/// <para>Additional information from the wire originator to the beneficiary. Max 140 characters; no single word may exceed 35 characters.</para>
 	/// </summary>
 	[JsonPropertyName("message_to_beneficiary")]
 	public string? MessageToBeneficiary { get; set; } = default!;

@@ -36,7 +36,7 @@ public partial class TransferAuthorizationCreateRequest : RequestBase
 	public Entity.TransferType Type { get; set; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>The network or rails used for the transfer.</para>
 	/// </summary>
 	[JsonPropertyName("network")]
 	public Entity.TransferNetwork Network { get; set; } = default!;
@@ -60,13 +60,19 @@ public partial class TransferAuthorizationCreateRequest : RequestBase
 	public Entity.TransferWireDetails? WireDetails { get; set; } = default!;
 
 	/// <summary>
-	/// <para>The legal name and other information for the account holder.  If the account has multiple account holders, provide the information for the account holder on whose behalf the authorization is being requested. The <c>user.legal_name</c> field is required. Other fields are not currently used and are present to support planned future functionality.</para>
+	/// <para>The legal name and other information for the account holder.  If the account has multiple account holders, provide the information for the account holder on whose behalf the authorization is being requested. The <c>user.legal_name</c> field is required. Other fields are optional (for <c>rfp</c> transfers, <c>address</c> is required, including <c>street</c>, <c>city</c>, <c>region</c>, <c>postal_code</c>, and <c>country</c>), but if provided, they must be validly formatted and may be used in Plaid's risk evaluation.</para>
 	/// </summary>
 	[JsonPropertyName("user")]
 	public Entity.TransferAuthorizationUserInRequest User { get; set; } = default!;
 
 	/// <summary>
-	/// <para>Information about the device being used to initiate the authorization. These fields are not currently incorporated into the risk check.</para>
+	/// <para>The Plaid-generated user ID returned by <c>/user/create</c> for the end user associated with this transfer's Item. This identifier is separate from the account-holder details in <c>user</c>. Omit or set to <c>null</c> if unavailable; otherwise, provide a non-empty string. This field does not currently affect authorization decisions.</para>
+	/// </summary>
+	[JsonPropertyName("user_id")]
+	public string? UserId { get; set; } = default!;
+
+	/// <summary>
+	/// <para>Information about the device being used to initiate the authorization. Plaid sends these fields to its risk evaluation for the authorization, including guarantee decisions.</para>
 	/// </summary>
 	[JsonPropertyName("device")]
 	public Entity.TransferAuthorizationDevice? Device { get; set; } = default!;
@@ -149,7 +155,7 @@ public partial class TransferAuthorizationCreateRequest : RequestBase
 	public string? RulesetKey { get; set; } = default!;
 
 	/// <summary>
-	/// <para>A free-form map of client-supplied risk-relevant context for this authorization. Plaid may use these attributes to inform future versions of our risk models.</para>
+	/// <para>A free-form map of client-supplied risk-relevant context for this authorization. For guarantee requests, Plaid uses these attributes when evaluating the guarantee. Plaid may also use them to inform future versions of its risk models.</para>
 	/// <para>The following limitations apply:</para>
 	/// <para>Keys must match the regular expression <c>^[A-Za-z0-9_.-]{1,40}$</c></para>
 	/// <para>Values must be strings (no nested objects, arrays, numbers, or booleans allowed; stringify non-string values client-side)</para>
@@ -161,7 +167,7 @@ public partial class TransferAuthorizationCreateRequest : RequestBase
 	public IReadOnlyDictionary<string, string>? CustomAttributes { get; set; } = default!;
 
 	/// <summary>
-	/// <para>Typed attributes of the end user that Plaid models directly in transfer authorization decisioning. Use <c>custom_attributes</c> for any other risk-relevant context.</para>
+	/// <para>Typed attributes of the end user that Plaid uses when evaluating a guarantee request. Use <c>custom_attributes</c> for any other risk-relevant context.</para>
 	/// </summary>
 	[JsonPropertyName("user_attributes")]
 	public Entity.TransferAuthorizationUserAttributes? UserAttributes { get; set; } = default!;

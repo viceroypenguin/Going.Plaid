@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>Build status of the business website.</para>
+/// <para>The website's reported operational status, <c>active</c>, <c>coming_soon</c>, or <c>inactive</c>. <c>null</c> if the status could not be determined.</para>
 /// </summary>
 public enum BusinessWebsiteBuildStatus
 {

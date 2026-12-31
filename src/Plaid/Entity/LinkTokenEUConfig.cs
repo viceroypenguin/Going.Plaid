@@ -1,14 +1,15 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>Configuration parameters for EU flows</para>
+/// <para>Deprecated. Configured Modular Link, which is no longer supported.</para>
 /// </summary>
 public class LinkTokenEUConfig
 {
 	/// <summary>
-	/// <para>If <c>true</c>, open Link without an initial UI. Defaults to <c>false</c>.</para>
+	/// <para>Deprecated. Opened Link in Modular Link mode, without an initial UI. Modular Link is no longer supported.</para>
 	/// </summary>
 	[JsonPropertyName("headless")]
+	[Obsolete]
 	public bool? Headless { get; set; } = default!;
 
 }

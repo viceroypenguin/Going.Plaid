@@ -12,7 +12,7 @@ public enum ConsumerReportPermissiblePurpose
 	AccountReviewCredit,
 
 	/// <summary>
-	/// <para>For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(2).</para>
+	/// <para>For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).</para>
 	/// </summary>
 	[EnumMember(Value = "ACCOUNT_REVIEW_NON_CREDIT")]
 	AccountReviewNonCredit,
@@ -52,6 +52,18 @@ public enum ConsumerReportPermissiblePurpose
 	/// </summary>
 	[EnumMember(Value = "ELIGIBILITY_FOR_GOVT_BENEFITS")]
 	EligibilityForGovtBenefits,
+
+	/// <summary>
+	/// <para>In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).</para>
+	/// </summary>
+	[EnumMember(Value = "INSURANCE_UNDERWRITING")]
+	InsuranceUnderwriting,
+
+	/// <summary>
+	/// <para>As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).</para>
+	/// </summary>
+	[EnumMember(Value = "SECONDARY_INVESTOR")]
+	SecondaryInvestor,
 
 	/// <summary>
 	/// <para>Catch-all for unknown values returned by Plaid. If you encounter this, please check if there is a later version of the Going.Plaid library.</para>

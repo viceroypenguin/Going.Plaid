@@ -26,4 +26,10 @@ public record AmountWithCurrencyWithMonthlyAverage
 	[JsonPropertyName("unofficial_currency_code")]
 	public string? UnofficialCurrencyCode { get; init; } = default!;
 
+	/// <summary>
+	/// <para>The monthly average amount calculated by dividing the total by the number of calendar months in the time period.</para>
+	/// </summary>
+	[JsonPropertyName("monthly_average")]
+	public Entity.MonthlyAverage? MonthlyAverage { get; init; } = default!;
+
 }

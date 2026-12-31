@@ -41,4 +41,16 @@ public record BusinessSearchTerms
 	[JsonPropertyName("email_address")]
 	public string? EmailAddress { get; init; } = default!;
 
+	/// <summary>
+	/// <para>The TIN that was submitted, as 9 digits without a dash. <c>null</c> if no TIN was submitted.</para>
+	/// </summary>
+	[JsonPropertyName("tin")]
+	public string? Tin { get; init; } = default!;
+
+	/// <summary>
+	/// <para>The officers that were submitted.</para>
+	/// </summary>
+	[JsonPropertyName("officers")]
+	public IReadOnlyList<Entity.BusinessOfficer> Officers { get; init; } = default!;
+
 }

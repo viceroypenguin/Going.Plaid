@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>The legal name and other information for the account holder.  If the account has multiple account holders, provide the information for the account holder on whose behalf the authorization is being requested. The <c>user.legal_name</c> field is required. Other fields are not currently used and are present to support planned future functionality.</para>
+/// <para>The legal name and other information for the account holder.  If the account has multiple account holders, provide the information for the account holder on whose behalf the authorization is being requested. The <c>user.legal_name</c> field is required. Other fields are optional (for <c>rfp</c> transfers, <c>address</c> is required, including <c>street</c>, <c>city</c>, <c>region</c>, <c>postal_code</c>, and <c>country</c>), but if provided, they must be validly formatted and may be used in Plaid's risk evaluation.</para>
 /// </summary>
 public class TransferAuthorizationUserInRequest
 {

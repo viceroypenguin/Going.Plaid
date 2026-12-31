@@ -46,7 +46,7 @@ public record BaseReportTransaction
 
 	/// <summary>
 	/// <para>Information describing the intent of the transaction. Most relevant for credit use cases, but not limited to such use cases.</para>
-	/// <para>See the <a href="https://plaid.com/documents/credit-category-taxonomy.csv"><c>taxonomy csv file</c></a> for a full list of credit categories.</para>
+	/// <para>For a full list of credit categories, see the <a href="https://plaid.com/documents/credit-category-taxonomy.csv"><c>V1</c> taxonomy csv file</a> for a <c>V1</c> Base Report or the <a href="https://plaid.com/documents/credit-category-v2-taxonomy.csv"><c>V2</c> taxonomy csv file</a> for a <c>V2</c> Base Report, as set by <c>base_report_version</c> in <c>/cra/check_report/create</c> or <c>cra_options.base_report</c> in <c>/link/token/create</c> when the report is created.</para>
 	/// </summary>
 	[JsonPropertyName("credit_category")]
 	public Entity.CreditCategory? CreditCategory { get; init; } = default!;

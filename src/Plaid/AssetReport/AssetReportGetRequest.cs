@@ -18,13 +18,13 @@ public partial class AssetReportGetRequest : RequestBase
 	public string? UserToken { get; set; } = default!;
 
 	/// <summary>
-	/// <para><c>true</c> if you would like to retrieve the Asset Report with Insights, <c>false</c> otherwise. This field defaults to <c>false</c> if omitted.</para>
+	/// <para>If <c>true</c>, retrieves the Asset Report with Insights.</para>
 	/// </summary>
 	[JsonPropertyName("include_insights")]
 	public bool? IncludeInsights { get; set; } = default!;
 
 	/// <summary>
-	/// <para><c>true</c> to fetch "fast" version of asset report. Defaults to false if omitted. Can only be used if <c>/asset_report/create</c> was called with <c>options.add_ons</c> set to <c>["fast_assets"]</c>.</para>
+	/// <para>If <c>true</c>, retrieves the Fast Asset Report. If <c>false</c>, retrieves the Full Asset Report. To set this field to <c>true</c>, you must call <c>/asset_report/create</c> with <c>options.add_ons</c> set to <c>["fast_assets"]</c>.</para>
 	/// </summary>
 	[JsonPropertyName("fast_report")]
 	public bool? FastReport { get; set; } = default!;

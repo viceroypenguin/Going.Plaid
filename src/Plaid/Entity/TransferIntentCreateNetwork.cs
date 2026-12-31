@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// 
+/// <para>The network or rails used for the transfer. Defaults to <c>same-day-ach</c>.</para>
 /// </summary>
 public enum TransferIntentCreateNetwork
 {

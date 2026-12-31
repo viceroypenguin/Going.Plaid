@@ -12,7 +12,7 @@ public class DepositoryFilter
 	public IReadOnlyList<Entity.DepositoryAccountSubtype> AccountSubtypes { get; set; } = default!;
 
 	/// <summary>
-	/// <para>An array of limited purpose types. Restricts which kinds of limited purpose checking accounts may be connected in Link to prevent users from connecting them for unsupported use cases. Required when 'limited purpose checking' is in the subtypes filter.</para>
+	/// <para>An array of limited purpose types. Restricts which kinds of limited purpose checking accounts may be connected in Link to prevent users from connecting them for unsupported use cases. Only allowed when <c>limited purpose checking</c> is in <c>account_subtypes</c>. If omitted or empty while <c>limited purpose checking</c> is in <c>account_subtypes</c>, only <c>GENERAL_PURPOSE</c> limited purpose checking accounts may be connected. <c>GENERAL_PURPOSE</c> accounts may be connected with any <c>limited_purpose_types</c> value.</para>
 	/// </summary>
 	[JsonPropertyName("limited_purpose_types")]
 	public IReadOnlyList<Entity.LimitedPurposeType>? LimitedPurposeTypes { get; set; } = default!;

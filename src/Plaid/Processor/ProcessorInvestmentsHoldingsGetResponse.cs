@@ -13,6 +13,7 @@ public record ProcessorInvestmentsHoldingsGetResponse : ResponseBase
 
 	/// <summary>
 	/// <para>The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the <c>securities</c> field.</para>
+	/// <para>An account can contain multiple holdings with the same <c>security_id</c>, such as when the institution reports a security as separate positions by contribution source or vesting schedule. Holdings have no unique identifier, and no combination of holding fields is guaranteed to be unique. Treat each response as a complete snapshot of the account's holdings that replaces any holdings you stored previously. To combine holdings into one entry per security, add up the <c>quantity</c>, <c>institution_value</c>, and <c>cost_basis</c> of the holdings that share an <c>account_id</c> and <c>security_id</c>.</para>
 	/// </summary>
 	[JsonPropertyName("holdings")]
 	public IReadOnlyList<Entity.Holding> Holdings { get; init; } = default!;

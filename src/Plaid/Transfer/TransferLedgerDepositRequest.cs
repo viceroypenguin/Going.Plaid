@@ -43,7 +43,7 @@ public partial class TransferLedgerDepositRequest : RequestBase
 	public string IdempotencyKey { get; set; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>The ACH networks used for the funds flow.</para>
 	/// </summary>
 	[JsonPropertyName("network")]
 	public Entity.TransferACHNetwork Network { get; set; } = default!;

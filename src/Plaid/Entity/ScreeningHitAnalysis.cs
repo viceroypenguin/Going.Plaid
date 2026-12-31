@@ -6,25 +6,25 @@ namespace Going.Plaid.Entity;
 public record ScreeningHitAnalysis
 {
 	/// <summary>
-	/// <para>An enum indicating the match type between data provided by user and data checked against an external data source.</para>
+	/// <para>An enum indicating the match type between the submitted input data and data checked against an external data source.</para>
 	/// </summary>
 	[JsonPropertyName("dates_of_birth")]
 	public Entity.MatchSummaryCode? DatesOfBirth { get; init; } = default!;
 
 	/// <summary>
-	/// <para>An enum indicating the match type between data provided by user and data checked against an external data source.</para>
+	/// <para>An enum indicating the match type between the submitted input data and data checked against an external data source.</para>
 	/// </summary>
 	[JsonPropertyName("documents")]
 	public Entity.MatchSummaryCode? Documents { get; init; } = default!;
 
 	/// <summary>
-	/// <para>An enum indicating the match type between data provided by user and data checked against an external data source.</para>
+	/// <para>An enum indicating the match type between the submitted input data and data checked against an external data source.</para>
 	/// </summary>
 	[JsonPropertyName("locations")]
 	public Entity.MatchSummaryCode? Locations { get; init; } = default!;
 
 	/// <summary>
-	/// <para>An enum indicating the match type between data provided by user and data checked against an external data source.</para>
+	/// <para>An enum indicating the match type between the submitted input data and data checked against an external data source.</para>
 	/// </summary>
 	[JsonPropertyName("names")]
 	public Entity.MatchSummaryCode? Names { get; init; } = default!;

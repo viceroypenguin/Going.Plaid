@@ -24,7 +24,7 @@ public partial class TransferIntentCreateRequest : RequestBase
 	public Entity.TransferIntentCreateMode Mode { get; set; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>The network or rails used for the transfer. Defaults to <c>same-day-ach</c>.</para>
 	/// </summary>
 	[JsonPropertyName("network")]
 	public Entity.TransferIntentCreateNetwork? Network { get; set; } = default!;

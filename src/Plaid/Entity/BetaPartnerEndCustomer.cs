@@ -27,7 +27,7 @@ public record BetaPartnerEndCustomer
 	/// <para>Mapping of product names to their current status.</para>
 	/// </summary>
 	[JsonPropertyName("product_statuses")]
-	public Entity.PartnerEndCustomerProductStatuses? ProductStatuses { get; init; } = default!;
+	public IReadOnlyDictionary<string, Entity.BetaPartnerEndCustomerProductStatusesObject>? ProductStatuses { get; init; } = default!;
 
 	/// <summary>
 	/// <para>A list of fields that are still required to be submitted.</para>

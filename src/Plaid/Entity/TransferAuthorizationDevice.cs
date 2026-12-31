@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>Information about the device being used to initiate the authorization. These fields are not currently incorporated into the risk check.</para>
+/// <para>Information about the device being used to initiate the authorization. Plaid sends these fields to its risk evaluation for the authorization, including guarantee decisions.</para>
 /// </summary>
 public class TransferAuthorizationDevice
 {

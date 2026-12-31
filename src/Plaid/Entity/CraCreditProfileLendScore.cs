@@ -29,4 +29,18 @@ public record CraCreditProfileLendScore
 	[JsonPropertyName("error_reason")]
 	public string? ErrorReason { get; init; } = default!;
 
+	/// <summary>
+	/// <para>The error code explaining why the LendScore could not be computed. <c>null</c> on success. Possible values:</para>
+	/// <para><c>INSUFFICIENT_TRANSACTION_HISTORY_30D</c>: User must have at least 30 days of transaction history</para>
+	/// <para><c>INSUFFICIENT_TRANSACTIONS_30D</c>: User must have at least 1 transaction in the past 30 days</para>
+	/// <para><c>INSUFFICIENT_INFLOW_TRANSACTIONS_30D</c>: User must have at least 1 inflow transaction in the past 30 days</para>
+	/// <para><c>INSUFFICIENT_INFLOW_TRANSACTIONS_180D</c>: User must have at least 2 inflow transactions in the past 180 days</para>
+	/// <para><c>INSUFFICIENT_OUTFLOW_TRANSACTIONS_30D</c>: User must have at least 2 outflow transactions in the past 30 days</para>
+	/// <para><c>INSUFFICIENT_OUTFLOW_TRANSACTIONS_180D</c>: User must have at least 4 outflow transactions in the past 180 days</para>
+	/// <para><c>BALANCE_UNAVAILABLE</c>: Balance unavailable for one or more of the user's accounts</para>
+	/// <para>Other failures return <c>PRODUCT_GENERATION_FAILED</c>. New codes may be added over time, so treat an unrecognized value as a generic failure.</para>
+	/// </summary>
+	[JsonPropertyName("error_code")]
+	public string? ErrorCode { get; init; } = default!;
+
 }

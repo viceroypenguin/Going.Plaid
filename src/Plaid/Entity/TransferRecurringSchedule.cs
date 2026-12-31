@@ -14,6 +14,7 @@ public class TransferRecurringSchedule
 	/// <summary>
 	/// <para>The number of recurring <c>interval_units</c> between originations. The recurring interval (before holiday adjustment) is calculated by multiplying <c>interval_unit</c> and <c>interval_count</c>.</para>
 	/// <para>For example, to schedule a recurring transfer which originates once every two weeks, set <c>interval_unit</c> = <c>week</c> and <c>interval_count</c> = 2.</para>
+	/// <para>For <c>week</c>, the maximum is 260; for <c>month</c>, the maximum is 60.</para>
 	/// </summary>
 	[JsonPropertyName("interval_count")]
 	public int IntervalCount { get; set; } = default!;

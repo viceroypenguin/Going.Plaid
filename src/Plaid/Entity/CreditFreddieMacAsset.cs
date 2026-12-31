@@ -6,7 +6,7 @@ namespace Going.Plaid.Entity;
 public record CreditFreddieMacAsset
 {
 	/// <summary>
-	/// <para>Details about an asset.</para>
+	/// <para>Details about an asset. In CRA reports, holdings-derived balances, <c>AssetRetirementIndicator</c>, and <c>AssetEmployerSponsoredIndicator</c> may be omitted when recent investment data was unavailable at report generation. The account's current and available balances remain included.</para>
 	/// </summary>
 	[JsonPropertyName("ASSET_DETAIL")]
 	public Entity.AssetDetail AssetDetail { get; init; } = default!;

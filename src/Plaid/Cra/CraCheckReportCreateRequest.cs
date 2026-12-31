@@ -18,13 +18,13 @@ public partial class CraCheckReportCreateRequest : RequestBase
 	public string? UserToken { get; set; } = default!;
 
 	/// <summary>
-	/// <para>The destination URL to which webhooks will be sent</para>
+	/// <para>The destination URL to which webhooks will be sent. When the request uses a delegated OAuth2 access token, the webhooks for this report go to the URL the partner provides here.</para>
 	/// </summary>
 	[JsonPropertyName("webhook")]
 	public string Webhook { get; set; } = default!;
 
 	/// <summary>
-	/// <para>The number of days of data to request for the report. Maximum is 731; minimum is 180. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.</para>
+	/// <para>The number of days of data to request for the report. Maximum is 731.</para>
 	/// </summary>
 	[JsonPropertyName("days_requested")]
 	public int DaysRequested { get; set; } = default!;

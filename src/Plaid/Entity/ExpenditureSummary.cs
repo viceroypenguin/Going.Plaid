@@ -50,6 +50,12 @@ public record ExpenditureSummary
 	/// <para>See the <a href="https://plaid.com/documents/credit-category-taxonomy.csv">category taxonomy</a> for a full listing of category IDs.</para>
 	/// </summary>
 	[JsonPropertyName("top_categories")]
-	public IReadOnlyList<Entity.CategoryExpenses>? TopCategories { get; init; } = default!;
+	public IReadOnlyList<Entity.CategoryExpenses> TopCategories { get; init; } = default!;
+
+	/// <summary>
+	/// <para>The monthly summaries of transactions in this expenditure group.</para>
+	/// </summary>
+	[JsonPropertyName("monthly_summaries")]
+	public IReadOnlyList<Entity.MonthlySummary> MonthlySummaries { get; init; } = default!;
 
 }

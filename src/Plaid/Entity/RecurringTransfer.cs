@@ -55,7 +55,7 @@ public record RecurringTransfer
 	public Entity.AchClass? AchClass { get; init; } = default!;
 
 	/// <summary>
-	/// <para>Networks eligible for recurring transfers.</para>
+	/// <para>Networks eligible for recurring transfers. <c>rtp</c> recurring transfers are not enabled by default. To request access, contact your account manager.</para>
 	/// </summary>
 	[JsonPropertyName("network")]
 	public Entity.TransferRecurringNetwork Network { get; init; } = default!;

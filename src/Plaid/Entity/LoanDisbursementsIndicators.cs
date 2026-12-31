@@ -28,7 +28,7 @@ public record LoanDisbursementsIndicators
 	/// <para>Detailed categories view of all the transactions that fall into the <c>LOAN_DISBURSEMENTS</c> credit category within the given time window, across all the accounts in the report.</para>
 	/// </summary>
 	[JsonPropertyName("category_details")]
-	public IReadOnlyList<Entity.CategoryExpenses>? CategoryDetails { get; init; } = default!;
+	public IReadOnlyList<Entity.CategoryExpenses> CategoryDetails { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The monthly average amount calculated by dividing the total by the number of calendar months in the time period.</para>
@@ -41,7 +41,7 @@ public record LoanDisbursementsIndicators
 	/// <para>If the user has not received money from any provider in the given time window, this list will be empty.</para>
 	/// </summary>
 	[JsonPropertyName("top_providers")]
-	public IReadOnlyList<string>? TopProviders { get; init; } = default!;
+	public IReadOnlyList<string> TopProviders { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The total number of transactions that fall into the <c>LOAN_DISBURSEMENTS</c> credit category, across all the accounts in the report.</para>
@@ -53,7 +53,7 @@ public record LoanDisbursementsIndicators
 	/// <para>The monthly summaries of the transactions that fall into the <c>LOAN_DISBURSEMENTS</c> category within the given time window, across all the accounts in the report.</para>
 	/// </summary>
 	[JsonPropertyName("monthly_summaries")]
-	public IReadOnlyList<Entity.MonthlySummary>? MonthlySummaries { get; init; } = default!;
+	public IReadOnlyList<Entity.MonthlySummary> MonthlySummaries { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The number of days since the last transaction that falls into the <c>LOAN_DISBURSEMENTS</c> credit category, across all the accounts in the report.</para>

@@ -33,6 +33,6 @@ public record ProtectEventGetResponse : ResponseBase
 	/// <para>Event fraud attributes as an arbitrary set of key-value pairs. The set of attributes returned varies by model.</para>
 	/// </summary>
 	[JsonPropertyName("fraud_attributes")]
-	public Entity.FraudAttributes? FraudAttributes { get; init; } = default!;
+	public IReadOnlyDictionary<string, Entity.ProtectEventGetResponseFraudAttributesObject>? FraudAttributes { get; init; } = default!;
 
 }

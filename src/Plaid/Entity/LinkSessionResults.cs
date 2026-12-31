@@ -42,9 +42,16 @@ public record LinkSessionResults
 	public Entity.CreditSessionDocumentIncomeResult? DocumentIncomeResults { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The details of a document upload CRA session in Link</para>
+	/// <para>Deprecated. The details of a document upload CRA session in Link. The CRA document upload flow was never released, so this field is always <c>null</c>.</para>
 	/// </summary>
 	[JsonPropertyName("cra_document_upload_results")]
+	[Obsolete]
 	public Entity.LinkSessionCraDocumentUploadResult? CraDocumentUploadResults { get; init; } = default!;
+
+	/// <summary>
+	/// <para>Plaid Check report details for the Link session.</para>
+	/// </summary>
+	[JsonPropertyName("cra_report_results")]
+	public Entity.LinkSessionCraReportResult? CraReportResults { get; init; } = default!;
 
 }

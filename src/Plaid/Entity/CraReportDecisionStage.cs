@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// 
+/// <para>The stage in the credit or other eligibility decisioning lifecycle for which a given report will be utilized.</para>
 /// </summary>
 public enum CraReportDecisionStage
 {

@@ -61,7 +61,7 @@ public record TransferEvent
 	public Entity.OmittableTransferType? TransferType { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The amount of the transfer (decimal string with two digits of precision e.g. "10.00"). This field is omitted for Plaid Ledger Sweep events.</para>
+	/// <para>The amount of the transfer (decimal string with two digits of precision e.g. "10.00"). For refund events and <c>funds_available</c> events, this is the amount associated with the event, such as the refund amount, rather than the original transfer amount. This field is omitted for Plaid Ledger Sweep events.</para>
 	/// </summary>
 	[JsonPropertyName("transfer_amount")]
 	public string? TransferAmount { get; init; } = default!;

@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>Typed attributes of the end user that Plaid models directly in transfer authorization decisioning. Use <c>custom_attributes</c> for any other risk-relevant context.</para>
+/// <para>Typed attributes of the end user that Plaid uses when evaluating a guarantee request. Use <c>custom_attributes</c> for any other risk-relevant context.</para>
 /// </summary>
 public class TransferAuthorizationUserAttributes
 {

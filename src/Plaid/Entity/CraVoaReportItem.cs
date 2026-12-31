@@ -6,7 +6,7 @@ namespace Going.Plaid.Entity;
 public record CraVoaReportItem
 {
 	/// <summary>
-	/// <para>Data about each of the accounts open on the Item.</para>
+	/// <para>Data about each of the accounts open on the Item. Investment accounts are included only when <c>include_investments</c> in <c>/cra/check_report/create</c> or <c>cra_options.include_investments</c> in <c>/link/token/create</c> was <c>true</c>. They are excluded if recent investment data was unavailable at report generation.</para>
 	/// </summary>
 	[JsonPropertyName("accounts")]
 	public IReadOnlyList<Entity.CraVoaReportAccount> Accounts { get; init; } = default!;

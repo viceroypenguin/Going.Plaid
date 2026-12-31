@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>WHOIS metadata for the business website domain.</para>
+/// <para>Domain registration information for the business website. <c>domain_created_at</c> is when the domain was first registered, <c>domain_updated_at</c> is when the registration record was last updated, and <c>domain_expires_at</c> is its expiration date. These dates describe the domain's history.</para>
 /// </summary>
 public record BusinessWhoisRecord
 {

@@ -30,7 +30,7 @@ public partial class IdentityVerificationCreateRequest : RequestBase
 	public string TemplateId { get; set; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>The language shown when the user starts this identity verification. If omitted or null, the language is detected from the user's browser settings, with English as the fallback. The user can select a different language during the session. An idempotent request that returns an existing identity verification does not change its language.</para>
 	/// </summary>
 	[JsonPropertyName("language")]
 	public Entity.IdentityVerificationLanguage? Language { get; set; } = default!;

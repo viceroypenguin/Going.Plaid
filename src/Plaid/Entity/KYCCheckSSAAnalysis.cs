@@ -21,4 +21,28 @@ public record KYCCheckSSAAnalysis
 	[JsonPropertyName("is_deceased")]
 	public bool? IsDeceased { get; init; } = default!;
 
+	/// <summary>
+	/// <para>Whether the person's name matches SSA records. <c>no_data</c> indicates that this field result is unavailable.</para>
+	/// </summary>
+	[JsonPropertyName("name_match")]
+	public Entity.KYCCheckSSAMatchStatus? NameMatch { get; init; } = default!;
+
+	/// <summary>
+	/// <para>Whether the person's date of birth matches SSA records. <c>no_data</c> indicates that this field result is unavailable.</para>
+	/// </summary>
+	[JsonPropertyName("date_of_birth_match")]
+	public Entity.KYCCheckSSAMatchStatus? DateOfBirthMatch { get; init; } = default!;
+
+	/// <summary>
+	/// <para>Whether the person's Social Security number matches SSA records. <c>no_data</c> indicates that this field result is unavailable.</para>
+	/// </summary>
+	[JsonPropertyName("ssn_match")]
+	public Entity.KYCCheckSSAMatchStatus? SsnMatch { get; init; } = default!;
+
+	/// <summary>
+	/// <para>The match result when SSA does not disclose individual field results. <c>no_data</c> indicates that this field result is unavailable.</para>
+	/// </summary>
+	[JsonPropertyName("other_match")]
+	public Entity.KYCCheckSSAMatchStatus? OtherMatch { get; init; } = default!;
+
 }

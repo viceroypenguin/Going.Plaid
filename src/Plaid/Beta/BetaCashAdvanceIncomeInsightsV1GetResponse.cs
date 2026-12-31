@@ -12,7 +12,7 @@ public record BetaCashAdvanceIncomeInsightsV1GetResponse : ResponseBase
 	public DateOnly? NextPaymentDate { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The historical net monthly income of the highest-ranked income stream. <c>null</c> if the user has no income streams.</para>
+	/// <para>The estimated net income of the highest-ranked income stream, normalized to a monthly amount and based on historical transactions. This is not the predicted amount of the single payment on <c>next_payment_date</c>. <c>null</c> if the user has no income streams.</para>
 	/// </summary>
 	[JsonPropertyName("next_payment_amount")]
 	public decimal? NextPaymentAmount { get; init; } = default!;

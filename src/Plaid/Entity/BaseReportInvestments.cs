@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>A set of fields describing the investments data on an account.</para>
+/// <para>A set of fields describing the investments data on an account. Its arrays may be empty.</para>
 /// </summary>
 public record BaseReportInvestments
 {

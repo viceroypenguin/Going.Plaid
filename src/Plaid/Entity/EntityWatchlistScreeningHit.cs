@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>Data from a government watchlist that has been attached to the screening.</para>
+/// <para>Data from a government watchlist or adverse media coverage that has been attached to the screening.</para>
 /// </summary>
 public record EntityWatchlistScreeningHit
 {
@@ -74,5 +74,11 @@ public record EntityWatchlistScreeningHit
 	/// </summary>
 	[JsonPropertyName("data")]
 	public Entity.EntityScreeningHitData? Data { get; init; } = default!;
+
+	/// <summary>
+	/// <para>The risk types and news coverage behind an adverse media hit. Present only on hits whose <c>list_code</c> is <c>ADVERSE_MEDIA</c>. Unlike other hits, an adverse media hit's risk types and articles can change after it is confirmed or dismissed, as the news coverage behind it changes. When a reviewed hit gains an article, it goes back to <c>pending_review</c>, and its screening returns to <c>pending_review</c> unless the screening was rejected.</para>
+	/// </summary>
+	[JsonPropertyName("adverse_media")]
+	public Entity.ScreeningHitAdverseMedia? AdverseMedia { get; init; } = default!;
 
 }

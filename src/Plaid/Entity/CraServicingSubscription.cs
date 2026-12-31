@@ -24,7 +24,7 @@ public record CraServicingSubscription
 	public Entity.CraReportScope Scope { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The cadence at which products are generated and webhooks are fired. Required when <c>scope</c> is <c>CLIENT_USER</c>; must be null or omitted when <c>scope</c> is <c>PLAID_NETWORK</c>. If the Qualify product is requested, cadence must be null or omitted, because Qualify's generation cadence is controlled by Plaid.</para>
+	/// <para>The cadence at which products are generated and webhooks are fired. Required for Servicing subscriptions.</para>
 	/// </summary>
 	[JsonPropertyName("cadence")]
 	public Entity.CraSubscriptionCadence? Cadence { get; init; } = default!;
@@ -39,6 +39,12 @@ public record CraServicingSubscription
 	/// <para>The products this subscription covers, each with the options it is configured with.</para>
 	/// </summary>
 	[JsonPropertyName("products")]
-	public IReadOnlyList<Entity.CraSubscriptionProductConfig> Products { get; init; } = default!;
+	public IReadOnlyList<Entity.CraReportProduct> Products { get; init; } = default!;
+
+	/// <summary>
+	/// <para>The number of days of history included in each report the subscription generates. Null for subscriptions without a <c>cadence</c>.</para>
+	/// </summary>
+	[JsonPropertyName("days_requested")]
+	public int? DaysRequested { get; init; } = default!;
 
 }

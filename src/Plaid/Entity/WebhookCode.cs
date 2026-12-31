@@ -200,6 +200,12 @@ public enum WebhookCode
 	/// <summary>
 	/// 
 	/// </summary>
+	[EnumMember(Value = "CONSENT_UPDATED")]
+	ConsentUpdated,
+
+	/// <summary>
+	/// 
+	/// </summary>
 	[EnumMember(Value = "PAYMENT_STATUS_UPDATE")]
 	PaymentStatusUpdate,
 

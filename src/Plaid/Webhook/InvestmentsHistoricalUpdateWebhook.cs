@@ -1,7 +1,9 @@
 namespace Going.Plaid.Webhook;
 
 /// <summary>
-/// <para>Fired after an asynchronous extraction on an investment account.</para>
+/// <para>Fired when an Item's historical investment transaction pull is completed and Plaid has prepared as much historical investment transaction data as possible for the Item. Once this webhook has been fired, the Item's full investment transaction history can be fetched using <c>/investments/transactions/get</c>.</para>
+/// <para>This webhook will be fired even if no new investment transactions were found. If the historical pull is completed before <c>/item/public_token/exchange</c> is called, the webhook will be fired after the token exchange. A <c>HOLDINGS: DEFAULT_UPDATE</c> webhook may also be fired if holdings changed.</para>
+/// <para>For details on when Plaid pulls investment transaction history asynchronously, see <a href="https://plaid.com/docs/investments/#investments-transactions-initialization-behavior">Investments transactions initialization behavior</a>.</para>
 /// </summary>
 public record InvestmentsHistoricalUpdateWebhook : WebhookBase
 {

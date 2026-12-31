@@ -100,8 +100,7 @@ public record TransactionStream
 	public Entity.TransactionStreamStatus Status { get; init; } = default!;
 
 	/// <summary>
-	/// <para>Information describing the intent of the transaction. Most relevant for personal finance use cases, but not limited to such use cases.</para>
-	/// <para>See the <a href="https://plaid.com/documents/pfc-taxonomy-all.csv">taxonomy CSV file</a> for a full list of personal finance categories. If you are migrating to personal finance categories from the legacy categories, also refer to the <a href="https://plaid.com/docs/transactions/pfc-migration/">migration guide</a>.</para>
+	/// <para>The category of the transaction stream. Plaid maps it from the stream's legacy category instead of predicting it with a model, so <c>confidence_level</c> is always <c>UNKNOWN</c>. <c>version</c> is the taxonomy version of the returned category. If <c>v2</c> is requested and the category can't be mapped to the <c>v2</c> taxonomy, <c>version</c> is <c>v1</c>.</para>
 	/// </summary>
 	[JsonPropertyName("personal_finance_category")]
 	public Entity.PersonalFinanceCategory? PersonalFinanceCategory { get; init; } = default!;

@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// 
+/// <para>A description of whether the associated document was expired when the verification was performed.</para>
 /// </summary>
 public enum ExpirationDate
 {

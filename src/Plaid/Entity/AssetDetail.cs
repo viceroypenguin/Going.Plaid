@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>Details about an asset.</para>
+/// <para>Details about an asset. In CRA reports, holdings-derived balances, <c>AssetRetirementIndicator</c>, and <c>AssetEmployerSponsoredIndicator</c> may be omitted when recent investment data was unavailable at report generation. The account's current and available balances remain included.</para>
 /// </summary>
 public record AssetDetail
 {

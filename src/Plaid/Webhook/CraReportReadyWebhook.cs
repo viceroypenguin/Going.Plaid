@@ -1,7 +1,7 @@
 namespace Going.Plaid.Webhook;
 
 /// <summary>
-/// <para>Fired when generation finishes for a Consumer Report requested via <c>/cra/report/create</c> or a Link session configured with <c>cra_report_parameter</c>, whether every requested product was generated, only some were, or none were. <c>successful_products</c> and <c>failed_products</c> indicate which products were generated, and <c>error_code</c> is populated when every product failed. Call <c>/cra/report/get</c> for the generated products and for error details on failed products.</para>
+/// <para>Fired when generation finishes for a Consumer Report requested via <c>/cra/report/create</c> or a Link session configured with <c>cra_report_parameter</c>, whether every requested product was generated, only some were, or none were. <c>successful_products</c> and <c>failed_products</c> indicate which products were generated, and <c>error_code</c> is populated when every product failed. Call <c>/cra/report/get</c> for the generated products and for error details on failed products. If every product you request failed, <c>/cra/report/get</c> returns a <c>PRODUCT_GENERATION_FAILED</c> error instead.</para>
 /// </summary>
 public record CraReportReadyWebhook : WebhookBase
 {
@@ -50,7 +50,7 @@ public record CraReportReadyWebhook : WebhookBase
 	public IReadOnlyList<Entity.CreditProduct> SuccessfulProducts { get; init; } = default!;
 
 	/// <summary>
-	/// <para>Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found in the product's <c>errors</c> when calling <c>/cra/report/get</c>.</para>
+	/// <para>Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found in the product's <c>errors</c> when calling <c>/cra/report/get</c> with at least one product that succeeded.</para>
 	/// </summary>
 	[JsonPropertyName("failed_products")]
 	public IReadOnlyList<Entity.CreditProduct> FailedProducts { get; init; } = default!;

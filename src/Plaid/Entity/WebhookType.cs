@@ -32,6 +32,12 @@ public enum WebhookType
 	/// <summary>
 	/// 
 	/// </summary>
+	[EnumMember(Value = "BUSINESS_VERIFICATION")]
+	BusinessVerification,
+
+	/// <summary>
+	/// 
+	/// </summary>
 	[EnumMember(Value = "TRANSACTIONS")]
 	Transactions,
 

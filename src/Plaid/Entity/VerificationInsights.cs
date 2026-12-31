@@ -15,7 +15,7 @@ public record VerificationInsights
 	/// <para>Status information about the account and routing number in the Plaid network.</para>
 	/// </summary>
 	[JsonPropertyName("network_status")]
-	public Entity.VerificationInsightsNetworkStatus NetworkStatus { get; init; } = default!;
+	public Entity.VerificationInsightsNetworkStatus? NetworkStatus { get; init; } = default!;
 
 	/// <summary>
 	/// <para>Information about known ACH returns for the account and routing number.</para>

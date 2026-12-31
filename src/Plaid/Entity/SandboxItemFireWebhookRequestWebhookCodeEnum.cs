@@ -14,6 +14,12 @@ public enum SandboxItemFireWebhookRequestWebhookCodeEnum
 	/// <summary>
 	/// 
 	/// </summary>
+	[EnumMember(Value = "HISTORICAL_UPDATE")]
+	HistoricalUpdate,
+
+	/// <summary>
+	/// 
+	/// </summary>
 	[EnumMember(Value = "NEW_ACCOUNTS_AVAILABLE")]
 	NewAccountsAvailable,
 
@@ -46,6 +52,18 @@ public enum SandboxItemFireWebhookRequestWebhookCodeEnum
 	/// </summary>
 	[EnumMember(Value = "PENDING_DISCONNECT")]
 	PendingDisconnect,
+
+	/// <summary>
+	/// 
+	/// </summary>
+	[EnumMember(Value = "CONSENT_UPDATED")]
+	ConsentUpdated,
+
+	/// <summary>
+	/// 
+	/// </summary>
+	[EnumMember(Value = "PENDING_EXPIRATION")]
+	PendingExpiration,
 
 	/// <summary>
 	/// 

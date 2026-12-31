@@ -32,6 +32,12 @@ public enum ProcessorTokenCreateRequestProcessorEnum
 	/// <summary>
 	/// 
 	/// </summary>
+	[EnumMember(Value = "stripe")]
+	Stripe,
+
+	/// <summary>
+	/// 
+	/// </summary>
 	[EnumMember(Value = "vesta")]
 	Vesta,
 
@@ -532,6 +538,30 @@ public enum ProcessorTokenCreateRequestProcessorEnum
 	/// </summary>
 	[EnumMember(Value = "anchorage")]
 	Anchorage,
+
+	/// <summary>
+	/// 
+	/// </summary>
+	[EnumMember(Value = "affina")]
+	Affina,
+
+	/// <summary>
+	/// 
+	/// </summary>
+	[EnumMember(Value = "whop")]
+	Whop,
+
+	/// <summary>
+	/// 
+	/// </summary>
+	[EnumMember(Value = "coinbase")]
+	Coinbase,
+
+	/// <summary>
+	/// 
+	/// </summary>
+	[EnumMember(Value = "upward")]
+	Upward,
 
 	/// <summary>
 	/// <para>Catch-all for unknown values returned by Plaid. If you encounter this, please check if there is a later version of the Going.Plaid library.</para>

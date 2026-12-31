@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// 
+/// <para>The network or rails used for the transfer.</para>
 /// </summary>
 public enum TransferNetwork
 {

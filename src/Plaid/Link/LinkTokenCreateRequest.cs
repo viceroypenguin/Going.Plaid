@@ -21,7 +21,7 @@ public partial class LinkTokenCreateRequest : RequestBase
 	/// <summary>
 	/// <para>Specify an array of Plaid-supported country codes using the ISO-3166-1 alpha-2 country code standard. Institutions from all listed countries will be shown. For a complete mapping of supported products by country, see <a href="https://support.plaid.com/hc/en-us/articles/27895826947735-What-Plaid-products-are-supported-in-each-country-and-region">What Plaid products are supported in each country and region?</a>. For access to additional countries beyond what you have been approved for, <a href="https://plaid.com/contact/">contact sales</a>, your account manager, or support.</para>
 	/// <para>If using Identity Verification, <c>country_codes</c> should be set to the country where your company is based, not the country where your user is located. For all other products, <c>country_codes</c> represents the location of your user's financial institution.</para>
-	/// <para>If Link is launched with multiple country codes, only products that you are enabled for in all countries will be used by Link. While all countries are enabled by default in Sandbox, in Production only the countries you have requested access for are shown. To request access to additional countries, <a href="https://dashboard.plaid.com/support/new/product-and-development/product-troubleshooting/request-product-access">file a product access Support ticket</a> via the Plaid dashboard.</para>
+	/// <para>If Link is launched with multiple country codes, every product you specify, in any product array, must be enabled for your account in all of the listed countries; otherwise, the request fails with an <c>INVALID_PRODUCT</c> error. While all countries are enabled by default in Sandbox, in Production only the countries you have requested access for are shown. To request access to additional countries, <a href="https://dashboard.plaid.com/support/new/product-and-development/product-troubleshooting/request-product-access">file a product access Support ticket</a> via the Plaid dashboard.</para>
 	/// <para>If using a Link customization, make sure the country codes in the customization match those specified in <c>country_codes</c>, or the customization may not be applied.</para>
 	/// <para>If using the Auth features Instant Match, Instant Micro-deposits, Same-Day Micro-deposits, or Automated Micro-deposits, <c>country_codes</c> must be set to <c>['US']</c>. If using Database Auth, <c>country_codes</c> must be set to <c>['US']</c> or <c>['CA']</c>.</para>
 	/// </summary>
@@ -45,7 +45,6 @@ public partial class LinkTokenCreateRequest : RequestBase
 	/// <para>To maximize the number of institutions and accounts available, initialize Link with the minimal product set required for your use case, as the products specified will limit which institutions and account types will be available to your users in Link. Only institutions that support *all* requested products can be selected; if a user attempts to select an institution that does not support a listed product, a "Connectivity not supported" error message will appear in Link. For each specified product, the Item connected by the user must contain at least one compatible account. For details on compatible product / account type combinations, see <a href="https://plaid.com/docs/api/accounts/#account-type--product-support-matrix">the account type/product support matrix</a>.</para>
 	/// <para>To add products without limiting the institution list or account types, use the <a href="https://plaid.com/docs/api/link/#link-token-create-request-optional-products"><c>optional_products</c></a> or  <a href="https://plaid.com/docs/api/link/#link-token-create-request-required-if-supported-products"><c>required_if_supported_products</c></a> fields. Products can also be added to an Item by calling the product endpoint after obtaining an access token; this may require the product to be listed in the <a href="https://plaid.com/docs/api/link/#link-token-create-request-additional-consented-products"><c>additional_consented_products</c></a> array. For details, see <a href="https://plaid.com/docs/link/initializing-products/">Choosing when to initialize products</a>.</para>
 	/// <para><c>balance</c> is *not* a valid value, the Balance product does not require explicit initialization and will automatically be initialized when any other product is initialized.</para>
-	/// <para>If launching Link with CRA products, <c>cra_base_report</c> is required and must be included in the <c>products</c> array.</para>
 	/// <para>Note that, unless you have opted to disable Instant Match support, institutions that support Instant Match will also be shown in Link if <c>auth</c> is specified as a product, even though these institutions do not contain <c>auth</c> in their product array.</para>
 	/// <para>In Production, you will be billed for each product that you specify when initializing Link. Note that a product cannot be removed from an Item once the Item has been initialized with that product. To stop billing on an Item for subscription-based products, such as Liabilities, Investments, and Transactions, remove the Item via <c>/item/remove</c>.</para>
 	/// </summary>
@@ -127,14 +126,14 @@ public partial class LinkTokenCreateRequest : RequestBase
 	public Entity.LinkTokenCreateCardSwitch? CardSwitch { get; set; } = default!;
 
 	/// <summary>
-	/// <para>By default, Link will provide limited account filtering: it will only display Institutions that are compatible with all products supplied in the <c>products</c> parameter of <c>/link/token/create</c>, and, if <c>auth</c> is specified in the <c>products</c> array, will also filter out accounts other than <c>checking</c>, <c>savings</c>, and <c>cash management</c> accounts on the Account Select pane. You can further limit the accounts shown in Link by using <c>account_filters</c> to specify the account subtypes to be shown in Link. Only the specified subtypes will be shown. This filtering applies to both the Account Select view (if enabled) and the Institution Select view. Institutions that do not support the selected subtypes will be omitted from Link. To indicate that all subtypes should be shown, use the value <c>"all"</c>. If the <c>account_filters</c> filter is used, any account type for which a filter is not specified will be entirely omitted from Link. For a full list of valid types and subtypes, see the <a href="https://plaid.com/docs/api/accounts#account-type-schema">Account schema</a>.</para>
+	/// <para>By default, Link will provide limited account filtering: it will only display Institutions that are compatible with all products supplied in the <c>products</c> parameter of <c>/link/token/create</c>, and, if <c>auth</c> is specified in the <c>products</c> array, will also filter out accounts that are not eligible for Auth. By default, checking, savings, and cash management accounts are eligible for Auth. To enable additional account types for Auth, follow the instructions <a href="https://plaid.com/docs/auth/#enabling-additional-account-types-for-auth">here</a>. You can further limit the accounts shown in Link by using <c>account_filters</c> to specify the account subtypes to be shown in Link. Only the specified subtypes will be shown. This filtering applies to both the Account Select view (if enabled) and the Institution Select view. Institutions that do not support the selected subtypes will be omitted from Link. To indicate that all subtypes should be shown, use the value <c>"all"</c>. If the <c>account_filters</c> filter is used, any account type for which a filter is not specified will be entirely omitted from Link. For a full list of valid types and subtypes, see the <a href="https://plaid.com/docs/api/accounts#account-type-schema">Account schema</a>.</para>
 	/// <para>The filter may or may not impact the list of accounts shown by the institution in the OAuth account selection flow, depending on the specific institution. If the user selects excluded account subtypes in the OAuth flow, these accounts will not be added to the Item. If the user selects only excluded account subtypes, the link attempt will fail and the user will be prompted to try again.</para>
 	/// </summary>
 	[JsonPropertyName("account_filters")]
 	public Entity.LinkTokenAccountFilters? AccountFilters { get; set; } = default!;
 
 	/// <summary>
-	/// <para>Configuration parameters for EU flows</para>
+	/// <para>Deprecated. Configured Modular Link, which is no longer supported.</para>
 	/// </summary>
 	[JsonPropertyName("eu_config")]
 	[Obsolete]
@@ -244,7 +243,7 @@ public partial class LinkTokenCreateRequest : RequestBase
 	public Entity.LinkTokenInvestments? Investments { get; set; } = default!;
 
 	/// <summary>
-	/// <para>Configuration parameters for the Investments Move product</para>
+	/// <para>Configuration parameters for the Investments Move product. Masked Number Match and Stated Account Number default to <c>true</c> when omitted. Manual Entry defaults to <c>false</c>.</para>
 	/// </summary>
 	[JsonPropertyName("investments_auth")]
 	public Entity.LinkTokenInvestmentsAuth? InvestmentsAuth { get; set; } = default!;
@@ -284,6 +283,12 @@ public partial class LinkTokenCreateRequest : RequestBase
 	/// </summary>
 	[JsonPropertyName("financekit_supported")]
 	public bool? FinancekitSupported { get; set; } = default!;
+
+	/// <summary>
+	/// <para>Whether the app build opening this Link token may use native passkey sign-in and creation. On iOS, set <c>true</c> only for builds whose Associated Domains entitlement includes <c>webcredentials:plaid.com</c>; omitted or <c>null</c> means <c>false</c>. On Android, omitted or <c>null</c> means native passkeys are on for apps whose package and signing certificate are registered with Plaid; set <c>false</c> to turn them off.</para>
+	/// </summary>
+	[JsonPropertyName("native_passkey_supported")]
+	public bool? NativePasskeySupported { get; set; } = default!;
 
 	/// <summary>
 	/// <para>If <c>true</c>, enable linking multiple items in the same Link session. Defaults to <c>false</c>.</para>

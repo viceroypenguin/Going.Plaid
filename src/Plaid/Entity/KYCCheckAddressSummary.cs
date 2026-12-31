@@ -6,7 +6,7 @@ namespace Going.Plaid.Entity;
 public record KYCCheckAddressSummary
 {
 	/// <summary>
-	/// <para>An enum indicating the match type between data provided by user and data checked against an external data source.</para>
+	/// <para>An enum indicating the match type between the submitted input data and data checked against an external data source.</para>
 	/// </summary>
 	[JsonPropertyName("summary")]
 	public Entity.MatchSummaryCode Summary { get; init; } = default!;
@@ -18,7 +18,7 @@ public record KYCCheckAddressSummary
 	public Entity.POBoxStatus PoBox { get; init; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>Field describing whether the associated address is being used for commercial or residential purposes.</para>
 	/// </summary>
 	[JsonPropertyName("type")]
 	public Entity.AddressPurposeLabel Type { get; init; } = default!;

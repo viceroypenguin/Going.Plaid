@@ -156,6 +156,12 @@ public enum IndividualWatchlistCode
 	TrCmb,
 
 	/// <summary>
+	/// 
+	/// </summary>
+	[EnumMember(Value = "ADVERSE_MEDIA")]
+	AdverseMedia,
+
+	/// <summary>
 	/// <para>Catch-all for unknown values returned by Plaid. If you encounter this, please check if there is a later version of the Going.Plaid library.</para>
 	/// </summary>
 	[EnumMember(Value = "undefined")]

@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// 
+/// <para>A binary match indicator specifying whether the country that issued the provided document matches the country that the user separately provided to Plaid.</para>
 /// </summary>
 public enum IssuingCountry
 {

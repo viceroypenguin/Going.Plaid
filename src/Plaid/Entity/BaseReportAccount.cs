@@ -80,10 +80,22 @@ public record BaseReportAccount
 	public IReadOnlyList<Entity.Owner> Owners { get; init; } = default!;
 
 	/// <summary>
+	/// <para>This field contains the account holder category extracted from the financial institution. The value is <c>personal</c>, <c>business</c>, or <c>unrecognized</c>. The field is null when the extracted category is unavailable.</para>
+	/// </summary>
+	[JsonPropertyName("holder_category")]
+	public Entity.HolderCategory? HolderCategory { get; init; } = default!;
+
+	/// <summary>
 	/// <para>How an asset is owned.</para>
 	/// </summary>
 	[JsonPropertyName("ownership_type")]
 	public Entity.OwnershipType? OwnershipType { get; init; } = default!;
+
+	/// <summary>
+	/// <para>This field contains investment data only for investment accounts when <c>include_investments</c> in <c>/cra/check_report/create</c> or <c>cra_options.include_investments</c> in <c>/link/token/create</c> is set to <c>true</c>. This field may be omitted if recent investment data was unavailable at report generation. The account remains in the report when this field is omitted.</para>
+	/// </summary>
+	[JsonPropertyName("investments")]
+	public Entity.BaseReportInvestments? Investments { get; init; } = default!;
 
 	/// <summary>
 	/// <para>Calculated data about the historical balances on the account. Currently not supported by <c>brokerage</c> or <c>investment</c> accounts.</para>

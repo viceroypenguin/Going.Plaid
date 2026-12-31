@@ -34,14 +34,14 @@ public record LoanPaymentsIndicators
 	/// <para>Detailed categories view of all the transactions that fall into the <c>LOAN_PAYMENTS</c> credit category within the given time window, across all the accounts in the report.</para>
 	/// </summary>
 	[JsonPropertyName("category_details")]
-	public IReadOnlyList<Entity.CategoryExpenses>? CategoryDetails { get; init; } = default!;
+	public IReadOnlyList<Entity.CategoryExpenses> CategoryDetails { get; init; } = default!;
 
 	/// <summary>
 	/// <para>Up to 3 top service providers that the user had the most transactions for in the given time window, in descending order of total spend.</para>
 	/// <para>If the user has not spent money on any provider in the given time window, this list will be empty.</para>
 	/// </summary>
 	[JsonPropertyName("top_providers")]
-	public IReadOnlyList<string>? TopProviders { get; init; } = default!;
+	public IReadOnlyList<string> TopProviders { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The total number of transactions that fall into the <c>LOAN_PAYMENTS</c> credit category, across all the accounts in the report.</para>
@@ -53,7 +53,7 @@ public record LoanPaymentsIndicators
 	/// <para>The monthly summaries of the transactions that fall into the <c>LOAN_PAYMENTS</c> credit category within the given time window, across all the accounts in the report.</para>
 	/// </summary>
 	[JsonPropertyName("monthly_summaries")]
-	public IReadOnlyList<Entity.MonthlySummary>? MonthlySummaries { get; init; } = default!;
+	public IReadOnlyList<Entity.MonthlySummary> MonthlySummaries { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The number of days since the last transaction that falls into the <c>LOAN_PAYMENTS</c> credit category, across all the accounts in the report.</para>

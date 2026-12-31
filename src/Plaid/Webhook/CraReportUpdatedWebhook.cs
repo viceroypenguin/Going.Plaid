@@ -1,7 +1,7 @@
 namespace Going.Plaid.Webhook;
 
 /// <summary>
-/// <para>Fired when a subscribed Consumer Report has been updated. Retrieve the updated products by calling the relevant product <c>/get</c> endpoint. A single webhook covers all Consumer Report update subscriptions; the <c>successful_products</c>/<c>failed_products</c> fields indicate which products were updated, and the <c>scope</c> field indicates the data the report was computed over.</para>
+/// <para>Fired when a subscribed Consumer Report has been updated. For a subscription created with a <c>cadence</c>, retrieve the updated products by calling <c>/cra/report/get</c> with <c>decision_stage</c> set to <c>SERVICING</c> and the webhook's <c>report_id</c>. For a subscription without a <c>cadence</c>, call <c>/cra/report/get</c> with the <c>decision_stage</c> and <c>consumer_report_permissible_purpose</c> that match how you will use the report. A single webhook covers all Consumer Report update subscriptions; the <c>successful_products</c>/<c>failed_products</c> fields indicate which products were updated, and the <c>scope</c> field indicates the data the report was computed over.</para>
 /// </summary>
 public record CraReportUpdatedWebhook : WebhookBase
 {
@@ -26,7 +26,7 @@ public record CraReportUpdatedWebhook : WebhookBase
 	public string ClientUserId { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The identifier of the Consumer Report that was updated. Pass this value to the relevant product <c>/get</c> endpoint to retrieve the updated report.</para>
+	/// <para>The identifier of the Consumer Report that was updated. Pass this value as <c>report_id</c> to <c>/cra/report/get</c> to retrieve the updated report.</para>
 	/// </summary>
 	[JsonPropertyName("report_id")]
 	public string? ReportId { get; init; } = default!;

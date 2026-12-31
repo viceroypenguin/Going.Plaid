@@ -18,6 +18,12 @@ public enum LoanAccountSubtype
 	Business,
 
 	/// <summary>
+	/// <para>Buy now, pay later account holding the user's purchase plans with the provider</para>
+	/// </summary>
+	[EnumMember(Value = "buy now pay later")]
+	BuyNowPayLater,
+
+	/// <summary>
 	/// <para>Commercial loan</para>
 	/// </summary>
 	[EnumMember(Value = "commercial")]

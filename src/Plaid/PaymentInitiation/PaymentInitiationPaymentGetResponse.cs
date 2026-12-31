@@ -120,4 +120,10 @@ public record PaymentInitiationPaymentGetResponse : ResponseBase
 	[JsonPropertyName("end_to_end_id")]
 	public string? EndToEndId { get; init; } = default!;
 
+	/// <summary>
+	/// <para>The Plaid institution ID of the end user's financial institution from which the payment was initiated, such as <c>ins_61</c>. <c>null</c> if the institution is not known, for example when the end user has not linked an account. A later request may return a value.</para>
+	/// </summary>
+	[JsonPropertyName("institution_id")]
+	public string? InstitutionId { get; init; } = default!;
+
 }

@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>An enum indicating the match type between data provided by user and data checked against an external data source.</para>
+/// <para>An enum indicating the match type between the submitted input data and data checked against an external data source.</para>
 /// </summary>
 public enum MatchSummaryCode
 {
@@ -30,7 +30,7 @@ public enum MatchSummaryCode
 	NoData,
 
 	/// <summary>
-	/// <para>indicates that Plaid was unable to perform a check because no information was provided for this field by the end user.</para>
+	/// <para>indicates that Plaid was unable to perform a check because no input was provided for this field.</para>
 	/// </summary>
 	[EnumMember(Value = "no_input")]
 	NoInput,

@@ -17,4 +17,10 @@ public class LinkTokenInvestments
 	[JsonPropertyName("allow_manual_entry")]
 	public bool? AllowManualEntry { get; set; } = default!;
 
+	/// <summary>
+	/// <para>If <c>true</c>, only a 30-day initial history of investment transactions is pulled synchronously before the Link session completes, with the full history being pulled asynchronously after Link. When the full history is available, an <c>INVESTMENTS_TRANSACTIONS: HISTORICAL_UPDATE</c> webhook will be sent. If <c>false</c>, Plaid pulls the full history before the Link session completes. Only applies when <c>investments</c> is initialized in the <c>products</c> array. This field is configurable only for Plaid teams created before November 18, 2026, and will default to <c>false</c> if omitted. For Plaid teams created on or after that date, this field is ignored, and the full history is always pulled asynchronously after Link.</para>
+	/// </summary>
+	[JsonPropertyName("async_update")]
+	public bool? AsyncUpdate { get; set; } = default!;
+
 }

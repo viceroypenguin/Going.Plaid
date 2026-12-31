@@ -60,6 +60,12 @@ public enum ItemAuthMethod
 	InvestmentsFallback,
 
 	/// <summary>
+	/// <para>The Item's Auth data was provided via <a href="https://plaid.com/docs/api/products/auth/#authverify"><c>/auth/verify</c></a>.</para>
+	/// </summary>
+	[EnumMember(Value = "DATABASE_INSIGHTS_API")]
+	DatabaseInsightsApi,
+
+	/// <summary>
 	/// <para>Catch-all for unknown values returned by Plaid. If you encounter this, please check if there is a later version of the Going.Plaid library.</para>
 	/// </summary>
 	[EnumMember(Value = "undefined")]

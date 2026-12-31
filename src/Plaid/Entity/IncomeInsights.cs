@@ -6,10 +6,10 @@ namespace Going.Plaid.Entity;
 public record IncomeInsights
 {
 	/// <summary>
-	/// <para>The total amount of all income transactions in the given time period.</para>
+	/// <para>The total amount of all income transactions in the given time period, including a monthly average.</para>
 	/// </summary>
 	[JsonPropertyName("total_income")]
-	public Entity.AmountWithCurrency? TotalIncome { get; init; } = default!;
+	public Entity.AmountWithCurrencyWithMonthlyAverage? TotalIncome { get; init; } = default!;
 
 	/// <summary>
 	/// <para>Income excluding account transfer transactions for the period, including a monthly average.</para>

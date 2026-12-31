@@ -35,7 +35,7 @@ public record GamblingIndicators
 	/// <para>If the user has not spent money on any merchants in the given time window, this list will be empty.</para>
 	/// </summary>
 	[JsonPropertyName("top_merchants")]
-	public IReadOnlyList<string>? TopMerchants { get; init; } = default!;
+	public IReadOnlyList<string> TopMerchants { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The total number of transactions that fall into the <c>GAMBLING</c> credit category, across all the accounts in the report.</para>
@@ -47,7 +47,7 @@ public record GamblingIndicators
 	/// <para>The monthly summaries of the transactions that fall into the <c>GAMBLING</c> category within the given time window, across all the accounts in the report.</para>
 	/// </summary>
 	[JsonPropertyName("monthly_summaries")]
-	public IReadOnlyList<Entity.MonthlySummary>? MonthlySummaries { get; init; } = default!;
+	public IReadOnlyList<Entity.MonthlySummary> MonthlySummaries { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The number of days since the last transaction that falls into the <c>GAMBLING</c> category, across all the accounts in the report.</para>

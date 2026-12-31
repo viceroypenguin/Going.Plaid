@@ -55,7 +55,7 @@ public record TransferIntentCreate
 	public Entity.TransferIntentCreateMode Mode { get; init; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>The network or rails used for the transfer. Defaults to <c>same-day-ach</c>.</para>
 	/// </summary>
 	[JsonPropertyName("network")]
 	public Entity.TransferIntentCreateNetwork? Network { get; init; } = default!;

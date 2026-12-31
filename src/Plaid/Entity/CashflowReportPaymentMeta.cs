@@ -12,25 +12,25 @@ public record CashflowReportPaymentMeta
 	public string? ReferenceNumber { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The ACH PPD ID for the payer.</para>
+	/// <para>The ACH PPD ID for the payer. This field is not currently populated and is always <c>null</c>.</para>
 	/// </summary>
 	[JsonPropertyName("ppd_id")]
 	public string? PpdId { get; init; } = default!;
 
 	/// <summary>
-	/// <para>For transfers, the party that is receiving the transaction.</para>
+	/// <para>For transfers, the party that is receiving the transaction. This field is not currently populated and is always <c>null</c>.</para>
 	/// </summary>
 	[JsonPropertyName("payee")]
 	public string? Payee { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The party initiating a wire transfer. Will be <c>null</c> if the transaction is not a wire transfer.</para>
+	/// <para>The party initiating a wire transfer. This field is not currently populated and is always <c>null</c>.</para>
 	/// </summary>
 	[JsonPropertyName("by_order_of")]
 	public string? ByOrderOf { get; init; } = default!;
 
 	/// <summary>
-	/// <para>For transfers, the party that is paying the transaction.</para>
+	/// <para>For transfers, the party that is paying the transaction. This field is not currently populated and is always <c>null</c>.</para>
 	/// </summary>
 	[JsonPropertyName("payer")]
 	public string? Payer { get; init; } = default!;
@@ -48,7 +48,7 @@ public record CashflowReportPaymentMeta
 	public string? PaymentProcessor { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The payer-supplied description of the transfer.</para>
+	/// <para>The payer-supplied description of the transfer. This field is not currently populated and is always <c>null</c>.</para>
 	/// </summary>
 	[JsonPropertyName("reason")]
 	public string? Reason { get; init; } = default!;

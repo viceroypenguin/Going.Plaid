@@ -6,7 +6,7 @@ namespace Going.Plaid.Entity;
 public record CashAdvanceIncomeCategory
 {
 	/// <summary>
-	/// <para>The primary income category, for example <c>EARNED_INCOME</c>, <c>RETIREMENT</c>, or <c>BENEFITS</c>. <c>null</c> if the category could not be determined.</para>
+	/// <para>The primary income category: <c>EARNED_INCOME</c>, <c>RETIREMENT</c>, or <c>BENEFITS</c>. Only streams in these categories are returned.</para>
 	/// </summary>
 	[JsonPropertyName("primary")]
 	public string? Primary { get; init; } = default!;

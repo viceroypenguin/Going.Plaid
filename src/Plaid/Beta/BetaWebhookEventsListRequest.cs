@@ -24,19 +24,19 @@ public partial class BetaWebhookEventsListRequest : RequestBase
 	public int? Count { get; set; } = default!;
 
 	/// <summary>
-	/// <para>Return only events with these webhook types, for example <c>ITEM</c>. Case-sensitive.</para>
+	/// <para>Return only events with these webhook types, for example <c>ITEM</c>. Case-sensitive. Up to 10 values.</para>
 	/// </summary>
 	[JsonPropertyName("webhook_types")]
 	public IReadOnlyList<string>? WebhookTypes { get; set; } = default!;
 
 	/// <summary>
-	/// <para>Return only events with these webhook codes, for example <c>ERROR</c>. Case-sensitive.</para>
+	/// <para>Return only events with these webhook codes, for example <c>ERROR</c>. Case-sensitive. Up to 10 values.</para>
 	/// </summary>
 	[JsonPropertyName("webhook_codes")]
 	public IReadOnlyList<string>? WebhookCodes { get; set; } = default!;
 
 	/// <summary>
-	/// <para>Return only events for these Items.</para>
+	/// <para>Return only events for these Items. Up to 100 Item IDs.</para>
 	/// </summary>
 	[JsonPropertyName("item_ids")]
 	public IReadOnlyList<string>? ItemIds { get; set; } = default!;

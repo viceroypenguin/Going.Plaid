@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// 
+/// <para>High level summary of whether the document in the provided image matches the formatting rules and security checks for the associated jurisdiction.</para>
 /// </summary>
 public enum DocumentAuthenticityMatchCode
 {

@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>Networks eligible for recurring transfers.</para>
+/// <para>Networks eligible for recurring transfers. <c>rtp</c> recurring transfers are not enabled by default. To request access, contact your account manager.</para>
 /// </summary>
 public enum TransferRecurringNetwork
 {

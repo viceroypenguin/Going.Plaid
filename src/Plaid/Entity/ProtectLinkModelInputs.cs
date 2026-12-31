@@ -12,7 +12,7 @@ public class ProtectLinkModelInputs
 	public string LinkSessionId { get; set; } = default!;
 
 	/// <summary>
-	/// <para>Controls whether transaction extraction must be complete before scoring. If <c>false</c> (default), returns a score whether or not transaction extraction is complete, as long as the link session is finished; if data has been extracted it will still be included in the score computation. If <c>true</c>, returns HTTP 400 with <c>error_type</c> = <c>INVALID_REQUEST</c> and <c>error_code</c> = <c>FAILED_PRECONDITION</c> if extraction is still in progress; once data is ready a score will be returned normally.</para>
+	/// <para>Deprecated. For Trust Index Link session models, Plaid ignores this field.</para>
 	/// </summary>
 	[JsonPropertyName("require_extracted_data")]
 	public bool? RequireExtractedData { get; set; } = default!;

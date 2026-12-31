@@ -12,13 +12,13 @@ public partial class PartnerCustomerCreateRequest : RequestBase
 	public string CompanyName { get; set; } = default!;
 
 	/// <summary>
-	/// <para>Denotes whether or not the partner has completed attestation of diligence for the end customer to be created.</para>
+	/// <para>Must be <c>true</c>. Confirms that the partner has completed diligence on the end customer to be created.</para>
 	/// </summary>
 	[JsonPropertyName("is_diligence_attested")]
 	public bool IsDiligenceAttested { get; set; } = default!;
 
 	/// <summary>
-	/// <para>The products to be enabled for the end customer. If empty or <c>null</c>, this field will default to the products enabled for the reseller at the time this endpoint is called.</para>
+	/// <para>The products to be enabled for the end customer. If empty or <c>null</c>, defaults to the products enabled for the reseller in the end customer's country, excluding Transfer.</para>
 	/// </summary>
 	[JsonPropertyName("products")]
 	public IReadOnlyList<Entity.Products>? Products { get; set; } = default!;
@@ -79,7 +79,7 @@ public partial class PartnerCustomerCreateRequest : RequestBase
 	public Entity.PartnerEndCustomerAddress Address { get; set; } = default!;
 
 	/// <summary>
-	/// <para>Denotes whether the partner has forwarded the Plaid bank addendum to the end customer.</para>
+	/// <para>Must be <c>true</c>. Confirms that the partner has forwarded the Plaid bank addendum to the end customer.</para>
 	/// </summary>
 	[JsonPropertyName("is_bank_addendum_completed")]
 	public bool IsBankAddendumCompleted { get; set; } = default!;

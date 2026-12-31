@@ -6,7 +6,7 @@ namespace Going.Plaid.Entity;
 public enum TransferSweepStatus
 {
 	/// <summary>
-	/// <para>The transfer hasn't been swept yet.</para>
+	/// <para>The transfer hasn't been swept yet. Transfers that are cancelled, fail, or are returned before being swept remain <c>unswept</c>.</para>
 	/// </summary>
 	[EnumMember(Value = "unswept")]
 	Unswept,

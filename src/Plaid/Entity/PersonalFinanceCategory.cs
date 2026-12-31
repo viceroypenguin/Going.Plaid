@@ -7,16 +7,16 @@ namespace Going.Plaid.Entity;
 public record PersonalFinanceCategory
 {
 	/// <summary>
-	/// <para>A high level category that communicates the broad category of the transaction.</para>
+	/// <para>A high level category that communicates the broad category of the transaction. Can be <c>null</c> when no category is available.</para>
 	/// </summary>
 	[JsonPropertyName("primary")]
-	public string Primary { get; init; } = default!;
+	public string? Primary { get; init; } = default!;
 
 	/// <summary>
-	/// <para>A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category.</para>
+	/// <para>A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category. Can be <c>null</c> when no category is available.</para>
 	/// </summary>
 	[JsonPropertyName("detailed")]
-	public string Detailed { get; init; } = default!;
+	public string? Detailed { get; init; } = default!;
 
 	/// <summary>
 	/// <para>A description of how confident we are that the provided categories accurately describe the transaction intent.</para>
@@ -30,7 +30,7 @@ public record PersonalFinanceCategory
 	public string? ConfidenceLevel { get; init; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>Indicates which version of the personal finance category taxonomy is being used. <a href="https://plaid.com/documents/pfc-taxonomy-all.csv">View PFCv2 and PFCv1 taxonomies</a>.</para>
 	/// </summary>
 	[JsonPropertyName("version")]
 	public Entity.PersonalFinanceCategoryVersion? Version { get; init; } = default!;

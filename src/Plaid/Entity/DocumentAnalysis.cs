@@ -6,13 +6,13 @@ namespace Going.Plaid.Entity;
 public record DocumentAnalysis
 {
 	/// <summary>
-	/// 
+	/// <para>High level summary of whether the document in the provided image matches the formatting rules and security checks for the associated jurisdiction.</para>
 	/// </summary>
 	[JsonPropertyName("authenticity")]
 	public Entity.DocumentAuthenticityMatchCode Authenticity { get; init; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>A high level description of the quality of the image the user submitted.</para>
 	/// </summary>
 	[JsonPropertyName("image_quality")]
 	public Entity.ImageQuality ImageQuality { get; init; } = default!;

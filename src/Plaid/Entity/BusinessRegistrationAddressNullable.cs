@@ -1,9 +1,9 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>Detailed address information for a business from data provider</para>
+/// <para>An address the data provider listed on a registration, for the registration itself or for its registered agent. <c>null</c> when the provider listed none. The provider returns a single street line, so <c>street2</c> is always <c>null</c>. <c>country</c> is always <c>US</c>.</para>
 /// </summary>
-public record ProviderBusinessAddress
+public record BusinessRegistrationAddressNullable
 {
 	/// <summary>
 	/// <para>The primary street portion of an address. If an address is provided, this field will always be filled. A string with at least one non-whitespace alphabetical character, with a max length of 80 characters.</para>
@@ -42,9 +42,21 @@ public record ProviderBusinessAddress
 	public string Country { get; init; } = default!;
 
 	/// <summary>
-	/// <para>Whether this is the primary address for the business</para>
+	/// <para>The latitude of the address. <c>null</c> when not available.</para>
 	/// </summary>
-	[JsonPropertyName("is_primary")]
-	public bool IsPrimary { get; init; } = default!;
+	[JsonPropertyName("lat")]
+	public decimal? Lat { get; init; } = default!;
+
+	/// <summary>
+	/// <para>The longitude of the address. <c>null</c> when not available.</para>
+	/// </summary>
+	[JsonPropertyName("lon")]
+	public decimal? Lon { get; init; } = default!;
+
+	/// <summary>
+	/// <para>Delivery details for the address, as reported by the data provider.</para>
+	/// </summary>
+	[JsonPropertyName("deliverability")]
+	public Entity.BusinessAddressDeliverability Deliverability { get; init; } = default!;
 
 }

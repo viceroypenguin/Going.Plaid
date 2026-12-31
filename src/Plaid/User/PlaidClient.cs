@@ -78,11 +78,20 @@ public sealed partial class PlaidClient
 	/// <para>For Financial Management products, including Transactions, Liabilities, and Investments, this endpoint removes each associated Item that contains one of these products. Removal makes the Item inaccessible, initiates deletion of its product data, and terminates its per-Item subscription billing. The entire Item is removed, including access to any other products on that Item. To connect the accounts again, the user must complete Link to create a new Item.</para>
 	/// <para>If the user has at least one associated Item and every associated Item contains a Financial Management product, this endpoint also removes the associated Plaid user. The removed <c>user_id</c> can no longer be used to access the user.</para>
 	/// <para>For Plaid Protect, this endpoint terminates Protect products. For Servicing, it cancels the subscription and preserves CRA Items and historical data for future report requests.</para>
+	/// <para>To learn how terminating products affects billing, see <a href="https://plaid.com/docs/account/billing/#subscription-fee">Billing</a>.</para>
 	/// </summary>
 	/// <remarks><see href="https://plaid.com/docs/api/users/#userproductsterminate" /></remarks>
 	public Task<User.UserProductsTerminateResponse> UserProductsTerminateAsync(User.UserProductsTerminateRequest request) =>
 		PostAsync("/user/products/terminate", request)
 			.ParseResponseAsync<User.UserProductsTerminateResponse>();
+
+	/// <summary>
+	/// <para>Retrieve the user's current Guaranteed ACH per-transaction limit and configured daily, weekly, and monthly ceilings. Amounts are returned as decimal strings in dollars with two decimal places and an ISO currency code. Access to this endpoint must be enabled for your client.</para>
+	/// </summary>
+	/// <remarks><see href="https://plaid.com/docs/api/users/#usertransferlimitsget" /></remarks>
+	public Task<User.UserTransferLimitsGetResponse> UserTransferLimitsGetAsync(User.UserTransferLimitsGetRequest request) =>
+		PostAsync("/user/transfer/limits/get", request)
+			.ParseResponseAsync<User.UserTransferLimitsGetResponse>();
 
 	/// <summary>
 	/// <para>Returns Items associated with a <c>user_id</c>, along with their corresponding statuses. Plaid associates an Item with a User when it has been successfully connected within a Link session initialized with that <c>user_id</c>.</para>

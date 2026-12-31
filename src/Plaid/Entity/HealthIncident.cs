@@ -27,6 +27,6 @@ public record HealthIncident
 	/// <para>Updates on the health incident.</para>
 	/// </summary>
 	[JsonPropertyName("incident_updates")]
-	public IReadOnlyList<Entity.IncidentUpdate> IncidentUpdates { get; init; } = default!;
+	public IReadOnlyList<Entity.IncidentUpdate>? IncidentUpdates { get; init; } = default!;
 
 }

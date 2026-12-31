@@ -24,7 +24,7 @@ public record TransactionsRecurringGetResponse : ResponseBase
 	public DateTimeOffset UpdatedDatetime { get; init; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>Indicates which version of the personal finance category taxonomy is being used. <a href="https://plaid.com/documents/pfc-taxonomy-all.csv">View PFCv2 and PFCv1 taxonomies</a>.</para>
 	/// </summary>
 	[JsonPropertyName("personal_finance_category_version")]
 	public Entity.PersonalFinanceCategoryVersion? PersonalFinanceCategoryVersion { get; init; } = default!;

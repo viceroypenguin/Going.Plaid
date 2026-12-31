@@ -20,7 +20,7 @@ public record ProtectUserEventWebhook : WebhookBase
 	public string EventId { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The type of user event that occurred. Possible values include <c>LINK_COMPLETE</c> (the Link session has finished and a Trust Index score has been computed without waiting for transaction extraction) and <c>PROTECT_RUN_FINISH</c> (extraction-required scoring is complete, including transaction extraction; may arrive 30 seconds or more after Link completion).</para>
+	/// <para>The type of user event that occurred. For Trust Index Link session models, use <c>PROTECT_RUN_FINISH</c> as the trigger to call <c>/protect/compute</c>. If transaction extraction is required, <c>PROTECT_RUN_FINISH</c> may arrive 30 seconds or more after Link completion. <c>LINK_COMPLETE</c> is deprecated and still delivered for eligible Link sessions. It signals that Link finished, but scoring inputs may still be pending. Do not use it as a scoring trigger.</para>
 	/// </summary>
 	[JsonPropertyName("event_type")]
 	public string EventType { get; init; } = default!;

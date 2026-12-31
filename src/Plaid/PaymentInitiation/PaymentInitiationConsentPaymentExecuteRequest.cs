@@ -25,7 +25,7 @@ public partial class PaymentInitiationConsentPaymentExecuteRequest : RequestBase
 	public string IdempotencyKey { get; set; } = default!;
 
 	/// <summary>
-	/// <para>A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them).</para>
+	/// <para>A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them). Some UK banks accept only the consent's <c>reference</c> on payments made under the consent. At those banks, Plaid replaces this value with the consent's <c>reference</c> and returns the value it sent as <c>adjusted_reference</c> in <c>/payment_initiation/payment/get</c> and the <c>PAYMENT_STATUS_UPDATE</c> webhook.</para>
 	/// <para>If not provided, Plaid will automatically fall back to the reference from consent. In order to track settlement via Payment Confirmation, each payment must have a unique reference. If the reference provided through the API is not unique, Plaid will adjust it.</para>
 	/// <para>Some institutions may limit the reference to less than 18 characters. If necessary, Plaid will adjust the reference by truncating it to fit the institution's requirements.</para>
 	/// <para>Both the originally provided and automatically adjusted references (if any) can be found in the <c>reference</c> and <c>adjusted_reference</c> fields, respectively.</para>
@@ -43,7 +43,7 @@ public partial class PaymentInitiationConsentPaymentExecuteRequest : RequestBase
 	public Entity.PaymentInitiationConsentScope? Scope { get; set; } = default!;
 
 	/// <summary>
-	/// <para>Decides the mode under which the payment processing should be performed, using <c>IMMEDIATE</c> as default.</para>
+	/// <para>Decides the mode under which the payment processing should be performed. If omitted, defaults to <c>ASYNC</c>.</para>
 	/// </summary>
 	[JsonPropertyName("processing_mode")]
 	public Entity.PaymentInitiationConsentProcessingMode? ProcessingMode { get; set; } = default!;

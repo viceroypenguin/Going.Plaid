@@ -18,7 +18,7 @@ public enum InvestmentTransactionType
 	Sell,
 
 	/// <summary>
-	/// <para>A cancellation of a pending transaction</para>
+	/// <para>Not returned. Plaid removes cancellation records before returning investment transactions.</para>
 	/// </summary>
 	[EnumMember(Value = "cancel")]
 	Cancel,

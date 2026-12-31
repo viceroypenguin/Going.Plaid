@@ -6,7 +6,7 @@ namespace Going.Plaid.Entity;
 public record CraMonthlyIncomeValues
 {
 	/// <summary>
-	/// <para>Gross Income modeled from trends of observed transactions.</para>
+	/// <para>Estimated gross income. For <c>EARNED_INCOME.SALARY</c> streams, Plaid estimates gross income from net income by adding back estimated income tax, Social Security, Medicare, and estimated 401(k) and health insurance withholdings. For <c>RETIREMENT.*</c> streams, Plaid adds back estimated income tax only. For all other income categories, <c>gross_income</c> equals <c>net_income</c>.</para>
 	/// </summary>
 	[JsonPropertyName("gross_income")]
 	public decimal GrossIncome { get; init; } = default!;

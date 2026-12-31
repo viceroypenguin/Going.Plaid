@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>Tri-state boolean status, where <c>no_data</c> indicates the check could not determine a value.</para>
+/// <para>Tri-state boolean status. <c>yes</c> means true, <c>no</c> means false, and <c>no_data</c> means the check could not determine a value.</para>
 /// </summary>
 public enum BusinessCheckBooleanStatus
 {

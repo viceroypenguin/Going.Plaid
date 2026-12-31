@@ -43,28 +43,28 @@ public record InvestmentTransaction
 	public DateTimeOffset? TransactionDatetime { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The institution's description of the transaction.</para>
+	/// <para>The institution's description of the transaction. <c>null</c> if the institution does not provide a description.</para>
 	/// </summary>
 	[JsonPropertyName("name")]
-	public string Name { get; init; } = default!;
+	public string? Name { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The number of units of the security involved in this transaction. Positive for buy transactions; negative for sell transactions.</para>
+	/// <para>The number of units of the security involved in this transaction. Positive for buy transactions; negative for sell transactions. <c>null</c> if the institution does not provide the quantity.</para>
 	/// </summary>
 	[JsonPropertyName("quantity")]
-	public decimal Quantity { get; init; } = default!;
+	public decimal? Quantity { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The complete value of the transaction. Positive values when cash is debited, e.g. purchases of stock; negative values when cash is credited, e.g. sales of stock. Treatment remains the same for cash-only movements unassociated with securities. For transactions representing a simultaneous cash contribution and purchase of a security, the portion of the transaction representing the purchase takes precedence, and the <c>amount</c> is represented as positive.</para>
+	/// <para>The complete value of the transaction. Positive values when cash is debited, e.g. purchases of stock; negative values when cash is credited, e.g. sales of stock. Treatment remains the same for cash-only movements unassociated with securities. For transactions representing a simultaneous cash contribution and purchase of a security, the portion of the transaction representing the purchase takes precedence, and the <c>amount</c> is represented as positive. <c>null</c> if the institution does not provide the amount.</para>
 	/// </summary>
 	[JsonPropertyName("amount")]
-	public decimal Amount { get; init; } = default!;
+	public decimal? Amount { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The price of the security at which this transaction occurred.</para>
+	/// <para>The price of the security at which this transaction occurred. <c>null</c> if the institution does not provide the price.</para>
 	/// </summary>
 	[JsonPropertyName("price")]
-	public decimal Price { get; init; } = default!;
+	public decimal? Price { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The combined value of all fees applied to this transaction</para>
@@ -74,15 +74,23 @@ public record InvestmentTransaction
 
 	/// <summary>
 	/// <para>Value is one of the following:</para>
+	/// <para><c>buy</c>: Buying an investment</para>
+	/// <para><c>sell</c>: Selling an investment</para>
+	/// <para><c>cancel</c>: Not returned. Plaid removes cancellation records before returning investment transactions.</para>
+	/// <para><c>cash</c>: Activity that modifies a cash position</para>
+	/// <para><c>fee</c>: A fee on the account</para>
+	/// <para><c>transfer</c>: Activity which modifies a position, but not through buy/sell activity e.g. options exercise, portfolio transfer</para>
+	/// <para>For descriptions of possible transaction types and subtypes, see the <a href="https://plaid.com/docs/api/accounts/#investment-transaction-types-schema">Investment transaction types schema</a>.</para>
+	/// <para><c>null</c> if the institution does not provide the transaction type.</para>
 	/// </summary>
 	[JsonPropertyName("type")]
-	public Entity.InvestmentTransactionType Type { get; init; } = default!;
+	public Entity.InvestmentTransactionType? Type { get; init; } = default!;
 
 	/// <summary>
-	/// <para>For descriptions of possible transaction types and subtypes, see the [Investment transaction types schema](https://plaid.com/docs/api/accounts/#investment-transaction-types-schema).</para>
+	/// <para>For descriptions of possible transaction types and subtypes, see the <a href="https://plaid.com/docs/api/accounts/#investment-transaction-types-schema">Investment transaction types schema</a>. <c>null</c> if the institution does not provide the transaction subtype.</para>
 	/// </summary>
 	[JsonPropertyName("subtype")]
-	public Entity.InvestmentTransactionSubtype Subtype { get; init; } = default!;
+	public Entity.InvestmentTransactionSubtype? Subtype { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The ISO-4217 currency code of the transaction. Always <c>null</c> if <c>unofficial_currency_code</c> is non-<c>null</c>.</para>

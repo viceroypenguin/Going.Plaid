@@ -18,7 +18,7 @@ public partial class CraServicingSubscriptionCreateRequest : RequestBase
 	public Entity.CraReportScope Scope { get; set; } = default!;
 
 	/// <summary>
-	/// <para>The cadence at which products are generated and webhooks are fired. Required when <c>scope</c> is <c>CLIENT_USER</c>; must be null or omitted when <c>scope</c> is <c>PLAID_NETWORK</c>. If the Qualify product is requested, cadence must be null or omitted, because Qualify's generation cadence is controlled by Plaid.</para>
+	/// <para>The cadence at which products are generated and webhooks are fired. Required for Servicing subscriptions.</para>
 	/// </summary>
 	[JsonPropertyName("cadence")]
 	public Entity.CraSubscriptionCadence? Cadence { get; set; } = default!;
@@ -30,9 +30,15 @@ public partial class CraServicingSubscriptionCreateRequest : RequestBase
 	public string? Webhook { get; set; } = default!;
 
 	/// <summary>
-	/// <para>The products included in this subscription.</para>
+	/// <para>The products included in this subscription. <c>options</c> are not supported for <c>cra_base_report</c> on servicing subscriptions.</para>
 	/// </summary>
 	[JsonPropertyName("products")]
-	public IReadOnlyList<Entity.CraSubscriptionProductConfig> Products { get; set; } = default!;
+	public IReadOnlyList<Entity.CraReportProduct> Products { get; set; } = default!;
+
+	/// <summary>
+	/// <para>The number of days of history to include in each report the subscription generates. Defaults to 184. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Only supported for subscriptions with a <c>cadence</c>; must be null or omitted otherwise.</para>
+	/// </summary>
+	[JsonPropertyName("days_requested")]
+	public int? DaysRequested { get; set; } = default!;
 
 }

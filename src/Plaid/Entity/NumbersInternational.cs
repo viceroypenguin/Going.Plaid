@@ -12,15 +12,15 @@ public record NumbersInternational
 	public string AccountId { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The International Bank Account Number (IBAN) for the account</para>
+	/// <para>The International Bank Account Number (IBAN) for the account. May be <c>null</c> if only the BIC is available.</para>
 	/// </summary>
 	[JsonPropertyName("iban")]
-	public string Iban { get; init; } = default!;
+	public string? Iban { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The Business Identifier Code (BIC) for the account</para>
+	/// <para>The Business Identifier Code (BIC) for the account. May be <c>null</c> if only the IBAN is available.</para>
 	/// </summary>
 	[JsonPropertyName("bic")]
-	public string Bic { get; init; } = default!;
+	public string? Bic { get; init; } = default!;
 
 }

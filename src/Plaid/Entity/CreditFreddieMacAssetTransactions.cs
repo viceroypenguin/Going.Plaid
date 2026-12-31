@@ -6,7 +6,7 @@ namespace Going.Plaid.Entity;
 public record CreditFreddieMacAssetTransactions
 {
 	/// <summary>
-	/// 
+	/// <para>The transactions associated with the account. In CRA reports, investment transactions may be excluded when recent investment data was unavailable at report generation. Other account transactions remain included.</para>
 	/// </summary>
 	[JsonPropertyName("ASSET_TRANSACTION")]
 	public IReadOnlyList<Entity.CreditFreddieMacAssetTransaction> AssetTransaction { get; init; } = default!;

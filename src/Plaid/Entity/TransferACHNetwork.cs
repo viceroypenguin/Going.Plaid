@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// 
+/// <para>The ACH networks used for the funds flow.</para>
 /// </summary>
 public enum TransferACHNetwork
 {

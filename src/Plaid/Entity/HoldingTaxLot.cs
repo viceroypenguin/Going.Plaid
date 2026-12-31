@@ -12,7 +12,7 @@ public record HoldingTaxLot
 	public string? InstitutionLotId { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The date and time this lot was acquired, in ISO 8601 format. Null if the institution does not provide acquisition datetime data.</para>
+	/// <para>The date and time this lot was acquired, in ISO 8601 format. Null if the institution does not provide acquisition datetime data. When the institution only provides a date, the time defaults to <c>T00:00:00Z</c>; this does not mean the lot was acquired at midnight UTC.</para>
 	/// </summary>
 	[JsonPropertyName("original_purchase_datetime")]
 	public DateTimeOffset? OriginalPurchaseDatetime { get; init; } = default!;

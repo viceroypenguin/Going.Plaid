@@ -323,9 +323,10 @@ public sealed partial class PlaidClient
 
 	/// <summary>
 	/// <para>Use the <c>/transfer/return/recover</c> endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer.</para>
-	/// <para>Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.</para>
+	/// <para>Recovery can be reported in full or in parts. Plaid debits your Ledger for at most the guaranteed amount of the original transfer. If a call would bring the total recovered past the guaranteed amount, only the remaining amount will be debited. If earlier calls already add up to the guaranteed amount, the call succeeds without a debit or a <c>client_return_recovered</c> event.</para>
+	/// <para>This endpoint is available only if joint return recovery is enabled for your client. To enable it, contact your account manager.</para>
 	/// </summary>
-	/// <remarks><see href="https://plaid.com/docsnone" /></remarks>
+	/// <remarks><see href="https://plaid.com/docs/api/products/transfer/guaranteed-payments/#transferreturnrecover" /></remarks>
 	public Task<Transfer.TransferReturnRecoverResponse> TransferReturnRecoverAsync(Transfer.TransferReturnRecoverRequest request) =>
 		PostAsync("/transfer/return/recover", request)
 			.ParseResponseAsync<Transfer.TransferReturnRecoverResponse>();

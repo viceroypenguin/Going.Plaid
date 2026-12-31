@@ -52,4 +52,21 @@ public sealed partial class PlaidClient
 		PostAsync("/wallet/transaction/list", request)
 			.ParseResponseAsync<Wallet.WalletTransactionListResponse>();
 
+	/// <summary>
+	/// <para>Check whether the name you have for a payee matches the account holder name at the payee's bank, before you send a payout. Provide the payee's name and either UK account details (account number and sort code) or an IBAN. Plaid runs the check that applies to the account: Confirmation of Payee for UK accounts and Verification of Payee for IBANs.</para>
+	/// <para>The check does not create a payout or move any funds. To use the result for a later payout, pass the returned <c>payee_verification_id</c> to <c>/wallet/transaction/execute</c>.</para>
+	/// </summary>
+	/// <remarks><see href="https://plaid.com/docsnone" /></remarks>
+	public Task<Wallet.WalletPayeeVerificationCreateResponse> WalletPayeeVerificationCreateAsync(Wallet.WalletPayeeVerificationCreateRequest request) =>
+		PostAsync("/wallet/payee/verification/create", request)
+			.ParseResponseAsync<Wallet.WalletPayeeVerificationCreateResponse>();
+
+	/// <summary>
+	/// <para>Fetch a payee verification that was created with <c>/wallet/payee/verification/create</c>. This returns the stored check and does not run a new one.</para>
+	/// </summary>
+	/// <remarks><see href="https://plaid.com/docsnone" /></remarks>
+	public Task<Wallet.WalletPayeeVerificationGetResponse> WalletPayeeVerificationGetAsync(Wallet.WalletPayeeVerificationGetRequest request) =>
+		PostAsync("/wallet/payee/verification/get", request)
+			.ParseResponseAsync<Wallet.WalletPayeeVerificationGetResponse>();
+
 }

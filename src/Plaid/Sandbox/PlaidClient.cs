@@ -4,7 +4,7 @@ public sealed partial class PlaidClient
 {
 	/// <summary>
 	/// <para>Use the <c>/sandbox/transactions/create</c> endpoint to create new transactions for an existing Item. This endpoint can be used to add up to 10 transactions to any Item at a time.</para>
-	/// <para>This endpoint can be used with any Item created in the Sandbox environment. Added transactions persist across subsequent calls to <c>/transactions/get</c> and <c>/transactions/sync</c>.</para>
+	/// <para>This endpoint can be used with any Sandbox Item that has Transactions enabled. Added transactions appear in the next <c>/transactions/sync</c> response without a call to <c>/transactions/refresh</c>, and persist across subsequent calls to <c>/transactions/get</c> and <c>/transactions/sync</c>.</para>
 	/// <para>Each transaction is added to the account named by its <c>account_id</c>. When <c>account_id</c> is omitted, the transaction is added to the Item's checking account, or, for a custom Sandbox user, to the first depository account listed in its <c>override_accounts</c>, or its first account if it has no depository account.</para>
 	/// </summary>
 	/// <remarks><see href="https://plaid.com/docs/api/sandbox/#sandboxtransactionscreate" /></remarks>
@@ -31,10 +31,13 @@ public sealed partial class PlaidClient
 	/// <summary>
 	/// <para>The <c>/sandbox/item/fire_webhook</c> endpoint is used to test that code correctly handles webhooks. This endpoint can trigger the following webhooks:</para>
 	/// <para><c>DEFAULT_UPDATE</c>: Webhook to be fired for a given Sandbox Item simulating a default update event for the respective product as specified with the <c>webhook_type</c> in the request body. Valid Sandbox <c>DEFAULT_UPDATE</c> webhook types include: <c>AUTH</c>, <c>IDENTITY</c>, <c>TRANSACTIONS</c>, <c>INVESTMENTS_TRANSACTIONS</c>, <c>LIABILITIES</c>, <c>HOLDINGS</c>. If the Item does not support the product, a <c>SANDBOX_PRODUCT_NOT_ENABLED</c> error will result.</para>
+	/// <para><c>HISTORICAL_UPDATE</c>: Investments webhook to be fired for a given Sandbox Item simulating the completion of a background pull of its investment transaction history. <c>webhook_type</c> must be <c>INVESTMENTS_TRANSACTIONS</c>, and the webhook reports 0 new and 0 cancelled investment transactions. If the Item does not support Investments, a <c>SANDBOX_PRODUCT_NOT_ENABLED</c> error will result.</para>
 	/// <para><c>NEW_ACCOUNTS_AVAILABLE</c>: Fired to indicate that a new account is available on the Item and you can launch update mode to request access to it.</para>
 	/// <para><c>SMS_MICRODEPOSITS_VERIFICATION</c>: Fired when a given Same-Day Micro-deposit Item is verified via SMS verification.</para>
 	/// <para><c>LOGIN_REPAIRED</c>: Fired when an Item recovers from the <c>ITEM_LOGIN_REQUIRED</c> without the user going through update mode in your app.</para>
 	/// <para><c>PENDING_DISCONNECT</c>: Fired when an Item will stop working in the near future (e.g. due to a planned bank migration) and must be sent through update mode to continue working.</para>
+	/// <para><c>CONSENT_UPDATED</c>: Fired when the user changes the consent duration at their institution and the Item's <c>consent_expiration_time</c> changes. The payload's <c>consent_expiration_time</c> is the Item's, or one year from the time the webhook is fired if the Item has none.</para>
+	/// <para><c>PENDING_EXPIRATION</c>: Fired when an Item's access consent is expiring in 7 days, for Items at institutions in Europe (including the UK). The payload's <c>consent_expiration_time</c> is the Item's, or 7 days from the time the webhook is fired if the Item has none.</para>
 	/// <para><c>RECURRING_TRANSACTIONS_UPDATE</c>: Recurring Transactions webhook to be fired for a given Sandbox Item. If your client is not enabled for Recurring Transactions, a <c>SANDBOX_PRODUCT_NOT_ENABLED</c> error will result.</para>
 	/// <para><c>SYNC_UPDATES_AVAILABLE</c>: Transactions webhook to be fired for a given Sandbox Item.  If your client is not enabled for Transactions, a <c>SANDBOX_PRODUCT_NOT_ENABLED</c> error will result.</para>
 	/// <para><c>PRODUCT_READY</c>: Assets webhook to be fired when a given asset report has been successfully generated. If the Item does not support Assets, a <c>SANDBOX_PRODUCT_NOT_ENABLED</c> error will result.</para>
@@ -120,7 +123,7 @@ public sealed partial class PlaidClient
 			.ParseResponseAsync<Sandbox.SandboxTransferSweepSimulateResponse>();
 
 	/// <summary>
-	/// <para>Use the <c>/sandbox/transfer/simulate</c> endpoint to simulate a transfer event in the Sandbox environment.  Note that while an event will be simulated and will appear when using endpoints such as <c>/transfer/event/sync</c> or <c>/transfer/event/list</c>, no transactions will actually take place and funds will not move between accounts, even within the Sandbox.</para>
+	/// <para>Use the <c>/sandbox/transfer/simulate</c> endpoint to simulate a transfer event in the Sandbox environment. The event will appear when using endpoints such as <c>/transfer/event/sync</c> or <c>/transfer/event/list</c>, and Plaid Ledger balances will change as they would for the same event in Production. The balance of the end user's account will not change, and no transaction will be added to that account.</para>
 	/// </summary>
 	/// <remarks><see href="https://plaid.com/docs/api/sandbox/#sandboxtransfersimulate" /></remarks>
 	public Task<Sandbox.SandboxTransferSimulateResponse> SandboxTransferSimulateAsync(Sandbox.SandboxTransferSimulateRequest request) =>
@@ -128,7 +131,7 @@ public sealed partial class PlaidClient
 			.ParseResponseAsync<Sandbox.SandboxTransferSimulateResponse>();
 
 	/// <summary>
-	/// <para>Use the <c>/sandbox/transfer/refund/simulate</c> endpoint to simulate a refund event in the Sandbox environment.  Note that while an event will be simulated and will appear when using endpoints such as <c>/transfer/event/sync</c> or <c>/transfer/event/list</c>, no transactions will actually take place and funds will not move between accounts, even within the Sandbox.</para>
+	/// <para>Use the <c>/sandbox/transfer/refund/simulate</c> endpoint to simulate a refund event in the Sandbox environment. The event will appear when using endpoints such as <c>/transfer/event/sync</c> or <c>/transfer/event/list</c>, and Plaid Ledger balances will change as they would for the same event in Production. The balance of the end user's account will not change, and no transaction will be added to that account.</para>
 	/// </summary>
 	/// <remarks><see href="https://plaid.com/docs/api/sandbox/#sandboxtransferrefundsimulate" /></remarks>
 	public Task<Sandbox.SandboxTransferRefundSimulateResponse> SandboxTransferRefundSimulateAsync(Sandbox.SandboxTransferRefundSimulateRequest request) =>
@@ -257,7 +260,7 @@ public sealed partial class PlaidClient
 			.ParseResponseAsync<Sandbox.SandboxCraCashflowUpdatesUpdateResponse>();
 
 	/// <summary>
-	/// <para>Use the <c>/sandbox/cra/servicing/simulate</c> endpoint to synchronously seed a CRA Servicing report in the Sandbox environment and return a <c>report_id</c> that can be fetched via <c>/cra/check_report/base_report/get</c> or <c>/cra/check_report/income_insights/get</c>. This endpoint also fires a <c>CRA_REPORT_UPDATED</c> webhook, mirroring the notification a live subscription would emit.</para>
+	/// <para>Use the <c>/sandbox/cra/servicing/simulate</c> endpoint to simulate a report update for a CRA Servicing subscription in the Sandbox environment. The endpoint seeds a report, returns a <c>report_id</c> that can be fetched via <c>/cra/report/get</c> with <c>decision_stage</c> set to <c>SERVICING</c>, and fires a <c>CRA_REPORT_UPDATED</c> webhook, mirroring the notification a live subscription would emit.</para>
 	/// </summary>
 	/// <remarks><see href="https://plaid.com/docs/api/sandbox/#sandboxcraservicingsimulate" /></remarks>
 	public Task<Sandbox.SandboxCraServicingSimulateResponse> SandboxCraServicingSimulateAsync(Sandbox.SandboxCraServicingSimulateRequest request) =>

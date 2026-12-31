@@ -18,10 +18,16 @@ public partial class CraServicingSubscriptionUpdateRequest : RequestBase
 	public string? Webhook { get; set; } = default!;
 
 	/// <summary>
-	/// <para>The products included in this subscription. If provided, this replaces the subscription's entire product list.</para>
+	/// <para>The products included in this subscription. If provided, this replaces the subscription's entire product list. <c>options</c> are not supported for <c>cra_base_report</c> on servicing subscriptions.</para>
 	/// </summary>
 	[JsonPropertyName("products")]
-	public IReadOnlyList<Entity.CraSubscriptionProductConfig>? Products { get; set; } = default!;
+	public IReadOnlyList<Entity.CraReportProduct>? Products { get; set; } = default!;
+
+	/// <summary>
+	/// <para>The number of days of history to include in each report the subscription generates. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Resetting it restores the default of 184. Only supported for subscriptions with a <c>cadence</c>; must be null or omitted otherwise.</para>
+	/// </summary>
+	[JsonPropertyName("days_requested")]
+	public int? DaysRequested { get; set; } = default!;
 
 	/// <summary>
 	/// <para>A list of fields to reset back to their default value. Fields named here take precedence over any value provided for the same field elsewhere in the request.</para>

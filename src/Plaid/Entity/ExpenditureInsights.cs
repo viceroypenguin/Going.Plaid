@@ -32,8 +32,8 @@ public record ExpenditureInsights
 	/// <summary>
 	/// <para>Summary statistics for a specific expenditure category, including total amount, monthly average, and percentage of income.</para>
 	/// </summary>
-	[JsonPropertyName("other")]
-	public Entity.ExpenditureSummary? Other { get; init; } = default!;
+	[JsonPropertyName("other_expenditure")]
+	public Entity.ExpenditureSummary? OtherExpenditure { get; init; } = default!;
 
 	/// <summary>
 	/// <para>Summary statistics for a specific expenditure category, including total amount, monthly average, and percentage of income.</para>

@@ -12,7 +12,7 @@ public partial class AssetReportAuditCopyCreateRequest : RequestBase
 	public string AssetReportToken { get; set; } = default!;
 
 	/// <summary>
-	/// <para>The <c>auditor_id</c> of the third party with whom you would like to share the Asset Report.</para>
+	/// <para>The <c>auditor_id</c> of the third party with whom you would like to share the Asset Report. If omitted, the Audit Copy is shared with both Fannie Mae and Freddie Mac.</para>
 	/// </summary>
 	[JsonPropertyName("auditor_id")]
 	public string? AuditorId { get; set; } = default!;

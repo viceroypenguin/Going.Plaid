@@ -12,7 +12,7 @@ public class LinkTokenCreateRequestCraReportParameter
 	public Entity.CraReportScope Scope { get; set; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>The stage in the credit or other eligibility decisioning lifecycle for which a given report will be utilized.</para>
 	/// </summary>
 	[JsonPropertyName("decision_stage")]
 	public Entity.CraReportDecisionStage DecisionStage { get; set; } = default!;
@@ -24,7 +24,7 @@ public class LinkTokenCreateRequestCraReportParameter
 	public string? ClientReportId { get; set; } = default!;
 
 	/// <summary>
-	/// <para>The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.</para>
+	/// <para>The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Required when <c>consumer_report_permissible_purpose</c> is set, unless the only Plaid Check product is <c>cra_network_insights</c> or the Link token is for update mode.</para>
 	/// </summary>
 	[JsonPropertyName("days_requested")]
 	public int? DaysRequested { get; set; } = default!;
@@ -48,7 +48,13 @@ public class LinkTokenCreateRequestCraReportParameter
 	public bool? IncludeIdentityMatch { get; set; } = default!;
 
 	/// <summary>
-	/// <para>The Plaid Check products, versions, and options to generate for the report.</para>
+	/// <para>Set to <c>true</c> to request an Embedded CRA Consent session. Defaults to <c>false</c>.</para>
+	/// </summary>
+	[JsonPropertyName("is_embedded_cra_consent")]
+	public bool? IsEmbeddedCraConsent { get; set; } = default!;
+
+	/// <summary>
+	/// <para>The Plaid Check products, versions, and options to generate for the report. Required for <c>cra_prism</c> and <c>cra_ultrafico</c>.</para>
 	/// </summary>
 	[JsonPropertyName("products")]
 	public IReadOnlyList<Entity.CraReportProduct>? Products { get; set; } = default!;

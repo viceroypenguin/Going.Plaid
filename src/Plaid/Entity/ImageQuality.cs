@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// 
+/// <para>A high level description of the quality of the image the user submitted.</para>
 /// </summary>
 public enum ImageQuality
 {

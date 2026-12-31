@@ -6,13 +6,13 @@ namespace Going.Plaid.Entity;
 public enum CraBankIncomeStatus
 {
 	/// <summary>
-	/// <para>The income source is active.</para>
+	/// <para>An income stream is active when its most recent transaction is within a set number of days of the report date. The number of days depends on the pay frequency: 8 days for <c>DAILY</c>, 15 days for <c>WEEKLY</c> or <c>UNKNOWN</c>, 23 days for <c>BIWEEKLY</c> or <c>SEMI_MONTHLY</c>, and 38 days for <c>MONTHLY</c>.</para>
 	/// </summary>
 	[EnumMember(Value = "ACTIVE")]
 	Active,
 
 	/// <summary>
-	/// <para>The income source is inactive.</para>
+	/// <para>An income stream is inactive when its most recent transaction is not within the number of days listed for its pay frequency under <c>ACTIVE</c>.</para>
 	/// </summary>
 	[EnumMember(Value = "INACTIVE")]
 	Inactive,

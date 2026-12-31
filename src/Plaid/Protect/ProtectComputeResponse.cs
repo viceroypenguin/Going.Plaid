@@ -21,7 +21,7 @@ public record ProtectComputeResponse : ResponseBase
 	/// <para>Event fraud attributes as an arbitrary set of key-value pairs. The set of attributes returned varies by model.</para>
 	/// </summary>
 	[JsonPropertyName("attributes")]
-	public Entity.FraudAttributes? Attributes { get; init; } = default!;
+	public IReadOnlyDictionary<string, Entity.ProtectComputeResponseAttributesObject>? Attributes { get; init; } = default!;
 
 	/// <summary>
 	/// <para>Per-bucket subscores returned alongside the overall Trust Index score. For cash-advance models, each key maps to an amount-bucket subscore (0-100); higher values indicate lower fraud risk. Only buckets that were scored are included in the response.</para>

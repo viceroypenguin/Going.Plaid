@@ -57,7 +57,7 @@ public record Item
 	/// <para>A list of products added to the Item. In almost all cases, this will be the same as the <c>billed_products</c> field. For some products, it is possible for the product to be added to an Item but not yet billed (e.g. Assets, before <c>/asset_report/create</c> has been called, or Auth or Identity when added as Optional Products but before their endpoints have been called), in which case the product may appear in <c>products</c> but not in <c>billed_products</c>.</para>
 	/// </summary>
 	[JsonPropertyName("products")]
-	public IReadOnlyList<Entity.Products>? Products { get; init; } = default!;
+	public IReadOnlyList<Entity.Products> Products { get; init; } = default!;
 
 	/// <summary>
 	/// <para>A list of products that the user has consented to for the Item via <a href="https://plaid.com/docs/link/data-transparency-messaging-migration-guide">Data Transparency Messaging</a>. This will consist of all products where both of the following are true: the user has consented to the required data scopes for that product and you have Production access for that product.</para>
@@ -78,7 +78,7 @@ public record Item
 	public Entity.ItemUpdateTypeEnum UpdateType { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The <c>item_id</c> of the Item that was created alongside this one in a single Link session. Only present for Items created in a hybrid Link flow that produces separate Plaid Inc and Plaid Check items; <c>null</c> for every other Item.</para>
+	/// <para>The <c>item_id</c> of the Item paired with this one. This is either the Item created alongside it when a single Link session used both Plaid Inc and Plaid Check products, or the Plaid Check Item created when Plaid Check products were added to an existing Plaid Inc Item through update mode (see <a href="https://plaid.com/docs/check/add-to-app/#using-plaid-check-products-alongside-plaid-products">Using Plaid Check products alongside Plaid products</a>). For a Plaid Inc Item, this is the paired Plaid Check Item, and the reverse for a Plaid Check Item. The field is omitted for Items that have no paired Item. It is also omitted if Plaid cannot look up the paired Item at request time, so do not treat its absence as proof that an Item is unpaired.</para>
 	/// </summary>
 	[JsonPropertyName("paired_item_id")]
 	public string? PairedItemId { get; init; } = default!;

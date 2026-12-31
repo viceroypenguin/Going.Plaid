@@ -6,7 +6,7 @@ namespace Going.Plaid.Beta;
 public partial class BetaIssuesV1GetRequest : RequestBase
 {
 	/// <summary>
-	/// <para>The KI- or INC-prefixed identifier of the issue to retrieve.</para>
+	/// <para>The KI-prefixed identifier of the known issue to retrieve.</para>
 	/// </summary>
 	[JsonPropertyName("issue_id")]
 	public string IssueId { get; set; } = default!;

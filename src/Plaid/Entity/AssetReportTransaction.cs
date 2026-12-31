@@ -127,7 +127,10 @@ public record AssetReportTransaction
 	public string TransactionId { get; init; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para><c>digital:</c> transactions that took place online.</para>
+	/// <para><c>place:</c> transactions that were made at a physical location.</para>
+	/// <para><c>special:</c> transactions that relate to banks, e.g. fees or deposits.</para>
+	/// <para><c>unresolved:</c> transactions that do not fit into the other three types.</para>
 	/// </summary>
 	[JsonPropertyName("transaction_type")]
 	public Entity.AssetReportTransactionType? TransactionType { get; init; } = default!;

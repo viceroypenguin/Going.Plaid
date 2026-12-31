@@ -8,12 +8,6 @@ public enum PlaidLendScoreVersion
 	/// <summary>
 	/// 
 	/// </summary>
-	[EnumMember(Value = "v1.0")]
-	V10,
-
-	/// <summary>
-	/// 
-	/// </summary>
 	[EnumMember(Value = "v2.0")]
 	V20,
 

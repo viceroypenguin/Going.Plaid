@@ -41,4 +41,11 @@ public class SandboxPublicTokenCreateRequestOptions
 	[JsonPropertyName("income_verification")]
 	public Entity.SandboxPublicTokenCreateRequestOptionsIncomeVerification? IncomeVerification { get; set; } = default!;
 
+	/// <summary>
+	/// <para>Additional Plaid products the Item consents to, matching <a href="https://plaid.com/docs/api/link/#link-token-create-request-additional-consented-products"><c>additional_consented_products</c></a> on <c>/link/token/create</c>. If you omit this field, the Item gets the consent a Link session with the same <c>initial_products</c> would give, so calling another product's endpoint later can return <c>ADDITIONAL_CONSENT_REQUIRED</c>, as it would for an Item created through Link.</para>
+	/// <para>Applies only when Link would show Data Transparency Messaging for the session.</para>
+	/// </summary>
+	[JsonPropertyName("additional_consented_products")]
+	public IReadOnlyList<Entity.Products>? AdditionalConsentedProducts { get; set; } = default!;
+
 }

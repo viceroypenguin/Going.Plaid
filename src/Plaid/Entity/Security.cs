@@ -43,7 +43,7 @@ public record Security
 	public string? InstitutionId { get; init; } = default!;
 
 	/// <summary>
-	/// <para>In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security.</para>
+	/// <para>In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security. The proxy is an automated prediction and is not guaranteed to match this security.</para>
 	/// </summary>
 	[JsonPropertyName("proxy_security_id")]
 	public string? ProxySecurityId { get; init; } = default!;
@@ -86,7 +86,7 @@ public record Security
 	/// <summary>
 	/// <para>The security subtype of the holding.</para>
 	/// <para>In rare instances, a null value is returned when institutional data is insufficient to determine the security subtype.</para>
-	/// <para>Possible values: <c>asset backed security</c>, <c>bill</c>, <c>bond</c>, <c>bond with warrants</c>, <c>cash</c>, <c>cash management bill</c>, <c>common stock</c>, <c>convertible bond</c>, <c>convertible equity</c>, <c>cryptocurrency</c>, <c>depositary receipt</c>, <c>depositary receipt on debt</c>, <c>etf</c>, <c>float rating note</c>, <c>fund of funds</c>, <c>hedge fund</c>, <c>limited partnership unit</c>, <c>medium term note</c>, <c>money market debt</c>, <c>mortgage backed security</c>, <c>municipal bond</c>, <c>mutual fund</c>, <c>note</c>, <c>option</c>, <c>other</c>, <c>preferred convertible</c>, <c>preferred equity</c>, <c>private equity fund</c>, <c>real estate investment trust</c>, <c>structured equity product</c>, <c>treasury inflation protected securities</c>, <c>unit</c>, <c>warrant</c>.</para>
+	/// <para>Possible values: <c>asset backed security</c>, <c>bill</c>, <c>bond</c>, <c>bond with warrants</c>, <c>cash</c>, <c>cash management bill</c>, <c>common stock</c>, <c>convertible bond</c>, <c>convertible equity</c>, <c>cryptocurrency</c>, <c>depositary receipt</c>, <c>depositary receipt on debt</c>, <c>etf</c>, <c>float rating note</c>, <c>fund of funds</c>, <c>hedge fund</c>, <c>limited partnership unit</c>, <c>medium term note</c>, <c>money market debt</c>, <c>money market fund</c>, <c>mortgage backed security</c>, <c>municipal bond</c>, <c>mutual fund</c>, <c>note</c>, <c>option</c>, <c>other</c>, <c>preferred convertible</c>, <c>preferred equity</c>, <c>private equity fund</c>, <c>real estate investment trust</c>, <c>structured equity product</c>, <c>treasury inflation protected securities</c>, <c>unit</c>, <c>warrant</c>.</para>
 	/// </summary>
 	[JsonPropertyName("subtype")]
 	public string? Subtype { get; init; } = default!;

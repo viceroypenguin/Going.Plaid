@@ -6,13 +6,13 @@ namespace Going.Plaid.Entity;
 public record KYCCheckPhoneSummary
 {
 	/// <summary>
-	/// <para>An enum indicating the match type between data provided by user and data checked against an external data source.</para>
+	/// <para>An enum indicating the match type between the submitted input data and data checked against an external data source.</para>
 	/// </summary>
 	[JsonPropertyName("summary")]
 	public Entity.MatchSummaryCode Summary { get; init; } = default!;
 
 	/// <summary>
-	/// <para>An enum indicating the match type between data provided by user and data checked against an external data source.</para>
+	/// <para>An enum indicating the match type between the submitted input data and data checked against an external data source.</para>
 	/// </summary>
 	[JsonPropertyName("area_code")]
 	public Entity.MatchSummaryCode AreaCode { get; init; } = default!;

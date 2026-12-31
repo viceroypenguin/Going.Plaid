@@ -72,7 +72,7 @@ public enum TransferEventType
 	ClientReturnRecovered,
 
 	/// <summary>
-	/// <para>Plaid recovered the loss on a returned transfer by successfully reinitiating it. The <c>event_amount</c> is the recovered amount. Client should stop their return recovery effort.</para>
+	/// <para>Plaid recovered the loss on a returned transfer by successfully reinitiating it. The <c>event_amount</c> is the original transfer amount. Plaid credits the client's ledger with the total of the recoveries the client had reported. Client should stop their return recovery effort.</para>
 	/// </summary>
 	[EnumMember(Value = "plaid_return_recovered")]
 	PlaidReturnRecovered,

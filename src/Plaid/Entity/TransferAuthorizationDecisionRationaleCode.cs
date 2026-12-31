@@ -6,7 +6,7 @@ namespace Going.Plaid.Entity;
 public enum TransferAuthorizationDecisionRationaleCode
 {
 	/// <summary>
-	/// <para>Transaction has an elevated risk of resulting in a return due to insufficient funds.</para>
+	/// <para>Transaction has an elevated risk of resulting in a return due to insufficient funds, or, for credit transfers, your available balance (in your Plaid Ledger or prefunded account) is insufficient to cover the transfer.</para>
 	/// </summary>
 	[EnumMember(Value = "NSF")]
 	Nsf,

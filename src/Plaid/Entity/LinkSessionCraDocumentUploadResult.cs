@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>The details of a document upload CRA session in Link</para>
+/// <para>Deprecated. The details of a document upload CRA session in Link. The CRA document upload flow was never released, so this field is always <c>null</c>.</para>
 /// </summary>
 public record LinkSessionCraDocumentUploadResult
 {

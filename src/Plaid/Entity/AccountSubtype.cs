@@ -84,6 +84,12 @@ public enum AccountSubtype
 	Business,
 
 	/// <summary>
+	/// <para>Buy now, pay later account holding the user's purchase plans with the provider</para>
+	/// </summary>
+	[EnumMember(Value = "buy now pay later")]
+	BuyNowPayLater,
+
+	/// <summary>
 	/// <para>Commercial loan</para>
 	/// </summary>
 	[EnumMember(Value = "commercial")]
@@ -184,6 +190,12 @@ public enum AccountSubtype
 	/// </summary>
 	[EnumMember(Value = "529")]
 	_529,
+
+	/// <summary>
+	/// <para>Trump Account (IRC Section 530A), tax-advantaged IRA for children under 18 (US)</para>
+	/// </summary>
+	[EnumMember(Value = "530a")]
+	_530a,
 
 	/// <summary>
 	/// <para>Standard brokerage account</para>

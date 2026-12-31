@@ -32,7 +32,7 @@ public partial class TransferRecurringCreateRequest : RequestBase
 	public Entity.TransferType Type { get; set; } = default!;
 
 	/// <summary>
-	/// <para>Networks eligible for recurring transfers.</para>
+	/// <para>Networks eligible for recurring transfers. <c>rtp</c> recurring transfers are not enabled by default. To request access, contact your account manager.</para>
 	/// </summary>
 	[JsonPropertyName("network")]
 	public Entity.TransferRecurringNetwork Network { get; set; } = default!;
@@ -63,7 +63,7 @@ public partial class TransferRecurringCreateRequest : RequestBase
 	public string? IsoCurrencyCode { get; set; } = default!;
 
 	/// <summary>
-	/// <para>The description of the recurring transfer.</para>
+	/// <para>The description of the recurring transfer. Maximum of 15 characters.</para>
 	/// </summary>
 	[JsonPropertyName("description")]
 	public string Description { get; set; } = default!;

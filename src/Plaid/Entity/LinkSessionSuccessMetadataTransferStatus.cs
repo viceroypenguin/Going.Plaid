@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// 
+/// <para>The status of a transfer. Returned only when <a href="https://plaid.com/docs/transfer/using-transfer-ui">Transfer UI</a> is implemented.</para>
 /// </summary>
 public enum LinkSessionSuccessMetadataTransferStatus
 {

@@ -18,7 +18,7 @@ public enum TransferGuaranteeOutcome
 	PartialInstantOnly,
 
 	/// <summary>
-	/// <para>A partial amount is guaranteed instantly; an additional amount is conditionally guaranteed subject to an observation window.</para>
+	/// <para>A partial amount is guaranteed instantly; the remaining amount is conditionally guaranteed subject to an observation window.</para>
 	/// </summary>
 	[EnumMember(Value = "PARTIAL_INSTANT_WITH_OBSERVATION_WINDOW")]
 	PartialInstantWithObservationWindow,

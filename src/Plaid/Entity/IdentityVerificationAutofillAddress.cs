@@ -50,7 +50,7 @@ public record IdentityVerificationAutofillAddress
 	public Entity.POBoxStatus PoBox { get; init; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>Field describing whether the associated address is being used for commercial or residential purposes.</para>
 	/// </summary>
 	[JsonPropertyName("type")]
 	public Entity.AddressPurposeLabel Type { get; init; } = default!;

@@ -12,10 +12,10 @@ public record NumbersEft
 	public string AccountId { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The EFT account number for the account</para>
+	/// <para>The EFT account number for the account. May be <c>null</c> for some non-depository accounts, but is never <c>null</c> for depository accounts.</para>
 	/// </summary>
 	[JsonPropertyName("account")]
-	public string Account { get; init; } = default!;
+	public string? Account { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The EFT institution number for the account</para>

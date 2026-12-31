@@ -6,8 +6,9 @@ public sealed partial class PlaidClient
 	/// <para><c>/beta/webhook_events/list</c> returns the webhooks Plaid sent to your account in the last 7 days, including webhooks that weren't delivered. Use it to recover webhooks your endpoint missed. Events are returned oldest first.</para>
 	/// <para><c>TRANSACTIONS</c> webhooks are not included. To recover Transactions updates, use <a href="https://plaid.com/docs/api/products/transactions/#transactionssync"><c>/transactions/sync</c></a>.</para>
 	/// <para>To page through events, omit <c>cursor</c> on your first request, then pass the previous response's <c>next_cursor</c> on each later request. Store <c>next_cursor</c> even when <c>has_more</c> is <c>false</c>, so your next poll returns only newer events.</para>
-	/// <para>Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide.</para>
+	/// <para>Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide. A request can include up to 100 <c>item_ids</c>, and up to 10 values each in <c>webhook_types</c> and <c>webhook_codes</c>.</para>
 	/// <para>Events older than 7 days are not retained. If your cursor or <c>start_time</c> is older than that, the request fails with <c>WEBHOOK_EVENTS_CURSOR_EXPIRED</c> or <c>WEBHOOK_EVENTS_START_TIME_OUT_OF_RANGE</c>.</para>
+	/// <para>If a request takes too long, it fails with <c>REQUEST_TIMEOUT</c> (HTTP 504). Retry the request. If it keeps timing out, add <c>item_ids</c>, or remove <c>webhook_types</c>, <c>webhook_codes</c>, and <c>delivery_statuses</c> and filter the returned events yourself. You can keep using the same <c>cursor</c> when you change filters.</para>
 	/// <para>This endpoint is in beta and may change in backwards-incompatible ways. Send feedback to building@plaid.com.</para>
 	/// </summary>
 	/// <remarks><see href="https://plaid.com/docs/api/webhooks/webhook-events/#betawebhook_eventslist" /></remarks>
@@ -68,10 +69,10 @@ public sealed partial class PlaidClient
 			.ParseResponseAsync<Beta.BetaEwaReportV1GetResponse>();
 
 	/// <summary>
-	/// <para>The <c>/beta/cash_advance/income_insights/v1/get</c> endpoint returns a user's top income streams across all of the user's active Items, ranked by historical net monthly income and capped at three, along with the next payment date and amount of the highest-ranked stream.</para>
+	/// <para>The <c>/beta/cash_advance/income_insights/v1/get</c> endpoint returns a user's top income streams across the user's 10 most recently added active Items, ranked by historical net monthly income and capped at three, along with the next payment date and amount of the highest-ranked stream. Only income streams in USD are included.</para>
 	/// <para>Only USD income streams are returned. If some, but not all, of the user's Items could not be evaluated, the response is based on the remaining Items.</para>
 	/// </summary>
-	/// <remarks><see href="https://plaid.com/docs/api/products/beta/#betacashadvanceincomeinsightsv1get" /></remarks>
+	/// <remarks><see href="https://plaid.com/docs/api/products/protect/#betacash_advanceincome_insightsv1get" /></remarks>
 	public Task<Beta.BetaCashAdvanceIncomeInsightsV1GetResponse> BetaCashAdvanceIncomeInsightsV1GetAsync(Beta.BetaCashAdvanceIncomeInsightsV1GetRequest request) =>
 		PostAsync("/beta/cash_advance/income_insights/v1/get", request)
 			.ParseResponseAsync<Beta.BetaCashAdvanceIncomeInsightsV1GetResponse>();
@@ -93,7 +94,15 @@ public sealed partial class PlaidClient
 			.ParseResponseAsync<Beta.BetaIssuesV1ListResponse>();
 
 	/// <summary>
-	/// <para>Match a Plaid identifier to institution issues that affect it.</para>
+	/// <para>Retrieve a customer-visible institution incident by its public identifier. Returns <c>INVALID_REQUEST</c> with error code <c>NOT_FOUND</c> if the incident does not exist or is not customer-visible.</para>
+	/// </summary>
+	/// <remarks><see href="https://plaid.com/docs/api/products/beta/#betaincidentsv1get" /></remarks>
+	public Task<Beta.BetaIncidentsV1GetResponse> BetaIncidentsV1GetAsync(Beta.BetaIncidentsV1GetRequest request) =>
+		PostAsync("/beta/incidents/v1/get", request)
+			.ParseResponseAsync<Beta.BetaIncidentsV1GetResponse>();
+
+	/// <summary>
+	/// <para>Match a Plaid identifier to institution issues, incidents, announcements, and planned maintenance that affect it.</para>
 	/// </summary>
 	/// <remarks><see href="https://plaid.com/docs/api/products/beta/#betaissuesv1match" /></remarks>
 	public Task<Beta.BetaIssuesV1MatchResponse> BetaIssuesV1MatchAsync(Beta.BetaIssuesV1MatchRequest request) =>

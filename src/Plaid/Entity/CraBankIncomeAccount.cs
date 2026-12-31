@@ -56,4 +56,10 @@ public record CraBankIncomeAccount
 	[JsonPropertyName("owners")]
 	public IReadOnlyList<Entity.Owner> Owners { get; init; } = default!;
 
+	/// <summary>
+	/// <para>The valid dispute statements previously submitted by the consumer for this account.</para>
+	/// </summary>
+	[JsonPropertyName("consumer_disputes")]
+	public IReadOnlyList<Entity.ConsumerDispute> ConsumerDisputes { get; init; } = default!;
+
 }

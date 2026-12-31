@@ -7,15 +7,15 @@ namespace Going.Plaid.Entity;
 public record CreditCategory
 {
 	/// <summary>
-	/// <para>A high level category that communicates the broad category of the transaction.</para>
+	/// <para>A high level category that communicates the broad category of the transaction. Can be <c>null</c> when no credit category is available.</para>
 	/// </summary>
 	[JsonPropertyName("primary")]
-	public string Primary { get; init; } = default!;
+	public string? Primary { get; init; } = default!;
 
 	/// <summary>
-	/// <para>A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category.</para>
+	/// <para>A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category. Can be <c>null</c> when no credit category is available.</para>
 	/// </summary>
 	[JsonPropertyName("detailed")]
-	public string Detailed { get; init; } = default!;
+	public string? Detailed { get; init; } = default!;
 
 }

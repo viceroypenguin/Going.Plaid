@@ -60,7 +60,7 @@ public record TransferLedgerEvent
 	public string AvailableBalance { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The type of ledger event. One of <c>transfer</c>, <c>refund</c>, <c>deposit</c>, <c>withdrawal</c>, <c>distribution</c>, or <c>manual_adjustment</c>.</para>
+	/// <para>The type of ledger event. One of <c>transfer</c>, <c>refund</c>, <c>deposit</c>, <c>withdrawal</c>, <c>distribution</c>, <c>manual_adjustment</c>, or <c>reinitiation</c>. <c>reinitiation</c> events come from Plaid reinitiating a returned transfer.</para>
 	/// </summary>
 	[JsonPropertyName("type")]
 	public string Type { get; init; } = default!;

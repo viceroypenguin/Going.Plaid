@@ -19,7 +19,7 @@ public partial class PaymentInitiationPaymentReverseRequest : RequestBase
 	public string IdempotencyKey { get; set; } = default!;
 
 	/// <summary>
-	/// <para>A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.</para>
+	/// <para>A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.</para>
 	/// </summary>
 	[JsonPropertyName("reference")]
 	public string Reference { get; set; } = default!;

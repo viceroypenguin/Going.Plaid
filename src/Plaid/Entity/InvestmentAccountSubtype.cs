@@ -12,6 +12,12 @@ public enum InvestmentAccountSubtype
 	_529,
 
 	/// <summary>
+	/// <para>Trump Account (IRC Section 530A), tax-advantaged IRA for children under 18 (US)</para>
+	/// </summary>
+	[EnumMember(Value = "530a")]
+	_530a,
+
+	/// <summary>
 	/// <para>Employer-sponsored money-purchase 401(a) retirement plan (US)</para>
 	/// </summary>
 	[EnumMember(Value = "401a")]

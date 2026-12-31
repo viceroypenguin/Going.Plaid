@@ -6,7 +6,7 @@ namespace Going.Plaid.Entity;
 public record AssetHoldings
 {
 	/// <summary>
-	/// 
+	/// <para>The holdings associated with the account. In CRA reports, this array may be empty when recent investment data was unavailable at report generation.</para>
 	/// </summary>
 	[JsonPropertyName("ASSET_HOLDING")]
 	public IReadOnlyList<Entity.AssetHolding> AssetHolding { get; init; } = default!;

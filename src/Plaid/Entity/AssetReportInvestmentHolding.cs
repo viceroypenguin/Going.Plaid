@@ -24,10 +24,16 @@ public record AssetReportInvestmentHolding
 	public string? TickerSymbol { get; init; } = default!;
 
 	/// <summary>
+	/// <para>The name of the security.</para>
+	/// </summary>
+	[JsonPropertyName("name")]
+	public string? Name { get; init; } = default!;
+
+	/// <summary>
 	/// <para>The last price given by the institution for this security.</para>
 	/// </summary>
 	[JsonPropertyName("institution_price")]
-	public decimal InstitutionPrice { get; init; } = default!;
+	public decimal? InstitutionPrice { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The date at which <c>institution_price</c> was current.</para>
@@ -39,13 +45,13 @@ public record AssetReportInvestmentHolding
 	/// <para>The value of the holding, as reported by the institution.</para>
 	/// </summary>
 	[JsonPropertyName("institution_value")]
-	public decimal InstitutionValue { get; init; } = default!;
+	public decimal? InstitutionValue { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The total quantity of the asset held, as reported by the financial institution. If the security is an option, <c>quantity</c> will reflect the total number of options (typically the number of contracts multiplied by 100), not the number of contracts.</para>
 	/// </summary>
 	[JsonPropertyName("quantity")]
-	public decimal Quantity { get; init; } = default!;
+	public decimal? Quantity { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The total quantity of vested assets held, as reported by the financial institution. Vested assets are only associated with <a href="https://plaid.com/docs/api/products/investments/#investments-holdings-get-response-securities-type">equities</a>.</para>

@@ -21,7 +21,7 @@ public record BetaPartnerCustomerV1EnableResponse : ResponseBase
 	/// <para>Mapping of product names to their current status.</para>
 	/// </summary>
 	[JsonPropertyName("product_statuses")]
-	public Entity.PartnerEndCustomerProductStatuses? ProductStatuses { get; init; } = default!;
+	public IReadOnlyDictionary<string, Entity.BetaPartnerCustomerV1EnableResponseProductStatusesObject>? ProductStatuses { get; init; } = default!;
 
 	/// <summary>
 	/// 

@@ -224,6 +224,48 @@ public enum Products
 	/// <summary>
 	/// 
 	/// </summary>
+	[EnumMember(Value = "cra_home_lending_insights")]
+	CraHomeLendingInsights,
+
+	/// <summary>
+	/// 
+	/// </summary>
+	[EnumMember(Value = "cra_lend_score_complete")]
+	CraLendScoreComplete,
+
+	/// <summary>
+	/// 
+	/// </summary>
+	[EnumMember(Value = "cra_income_complete")]
+	CraIncomeComplete,
+
+	/// <summary>
+	/// 
+	/// </summary>
+	[EnumMember(Value = "cra_home_lending_voa")]
+	CraHomeLendingVoa,
+
+	/// <summary>
+	/// 
+	/// </summary>
+	[EnumMember(Value = "cra_prism")]
+	CraPrism,
+
+	/// <summary>
+	/// 
+	/// </summary>
+	[EnumMember(Value = "cra_ultrafico")]
+	CraUltrafico,
+
+	/// <summary>
+	/// 
+	/// </summary>
+	[EnumMember(Value = "cra")]
+	Cra,
+
+	/// <summary>
+	/// 
+	/// </summary>
 	[EnumMember(Value = "layer")]
 	Layer,
 

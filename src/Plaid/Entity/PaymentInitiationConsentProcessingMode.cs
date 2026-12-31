@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// <para>Decides the mode under which the payment processing should be performed, using <c>IMMEDIATE</c> as default.</para>
+/// <para>Decides the mode under which the payment processing should be performed. If omitted, defaults to <c>ASYNC</c>.</para>
 /// </summary>
 public enum PaymentInitiationConsentProcessingMode
 {

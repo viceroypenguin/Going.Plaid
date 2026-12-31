@@ -18,7 +18,7 @@ public record EntityScreeningHitNames
 	public bool IsPrimary { get; init; } = default!;
 
 	/// <summary>
-	/// <para>Names that are explicitly marked as low quality either by their <c>source</c> list, or by <c>plaid</c> by a series of additional checks done by Plaid. Plaid does not ever surface a hit as a result of a weak name alone. If a name has no quality issues, this value will be <c>none</c>.</para>
+	/// <para>Names that are explicitly marked as low quality either by their <c>source</c> list, or by Plaid's additional checks (<c>cognito</c>). Plaid does not ever surface a hit as a result of a weak name alone. If a name has no quality issues, this value will be <c>none</c>.</para>
 	/// </summary>
 	[JsonPropertyName("weak_alias_determination")]
 	public Entity.WeakAliasDetermination WeakAliasDetermination { get; init; } = default!;

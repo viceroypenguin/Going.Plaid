@@ -30,7 +30,7 @@ public record LinkSessionSuccessMetadata
 	public string? SessionGroupId { get; init; } = default!;
 
 	/// <summary>
-	/// 
+	/// <para>The status of a transfer. Returned only when <a href="https://plaid.com/docs/transfer/using-transfer-ui">Transfer UI</a> is implemented.</para>
 	/// </summary>
 	[JsonPropertyName("transfer_status")]
 	public Entity.LinkSessionSuccessMetadataTransferStatus? TransferStatus { get; init; } = default!;

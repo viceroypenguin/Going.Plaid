@@ -1,7 +1,7 @@
 namespace Going.Plaid.Entity;
 
 /// <summary>
-/// 
+/// <para>Field describing whether the associated address is being used for commercial or residential purposes.</para>
 /// </summary>
 public enum AddressPurposeLabel
 {

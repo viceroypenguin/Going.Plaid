@@ -21,7 +21,7 @@ public record Holding
 	/// <para>The last price given by the institution for this security.</para>
 	/// </summary>
 	[JsonPropertyName("institution_price")]
-	public decimal InstitutionPrice { get; init; } = default!;
+	public decimal? InstitutionPrice { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The date at which <c>institution_price</c> was current.</para>
@@ -40,7 +40,7 @@ public record Holding
 	/// <para>The value of the holding, as reported by the institution.</para>
 	/// </summary>
 	[JsonPropertyName("institution_value")]
-	public decimal InstitutionValue { get; init; } = default!;
+	public decimal? InstitutionValue { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The total cost basis of the holding (e.g., the total amount spent to acquire all assets currently in the holding).</para>
@@ -52,7 +52,7 @@ public record Holding
 	/// <para>The total quantity of the asset held, as reported by the financial institution. If the security is an option, <c>quantity</c> will reflect the total number of options (typically the number of contracts multiplied by 100), not the number of contracts.</para>
 	/// </summary>
 	[JsonPropertyName("quantity")]
-	public decimal Quantity { get; init; } = default!;
+	public decimal? Quantity { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The ISO-4217 currency code of the holding. Always <c>null</c> if <c>unofficial_currency_code</c> is non-<c>null</c>.</para>
@@ -80,9 +80,9 @@ public record Holding
 	public decimal? VestedValue { get; init; } = default!;
 
 	/// <summary>
-	/// <para>Per-lot acquisition data for this holding. An empty array indicates the institution does not provide lot-level data.</para>
+	/// <para>Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response. This field is omitted when using plaid-python earlier than 13.0.0.</para>
 	/// </summary>
 	[JsonPropertyName("tax_lots")]
-	public IReadOnlyList<Entity.HoldingTaxLot>? TaxLots { get; init; } = default!;
+	public IReadOnlyList<Entity.HoldingTaxLot> TaxLots { get; init; } = default!;
 
 }

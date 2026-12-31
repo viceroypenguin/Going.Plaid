@@ -37,7 +37,7 @@ public partial class WalletTransactionExecuteRequest : RequestBase
 	public string? UserId { get; set; } = default!;
 
 	/// <summary>
-	/// <para>A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.</para>
+	/// <para>A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.</para>
 	/// <para>Ensure that the <c>reference</c> field is unique for each transaction.</para>
 	/// </summary>
 	[JsonPropertyName("reference")]
@@ -48,5 +48,11 @@ public partial class WalletTransactionExecuteRequest : RequestBase
 	/// </summary>
 	[JsonPropertyName("originating_fund_source")]
 	public Entity.OriginatingFundSource? OriginatingFundSource { get; set; } = default!;
+
+	/// <summary>
+	/// <para>The ID of a payee verification from <c>/wallet/payee/verification/create</c>. The payout uses that check's result and does not run another check. Plaid rejects the request if the check is for a different wallet or a different payee account, or if the check's status is <c>ERROR</c>.</para>
+	/// </summary>
+	[JsonPropertyName("payee_verification_id")]
+	public string? PayeeVerificationId { get; set; } = default!;
 
 }

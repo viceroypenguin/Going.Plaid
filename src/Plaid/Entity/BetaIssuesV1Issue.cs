@@ -84,7 +84,7 @@ public record BetaIssuesV1Issue
 	public DateTimeOffset? EstimatedResolutionTime { get; init; } = default!;
 
 	/// <summary>
-	/// <para>The time the issue began, or null when it is unknown. Only populated for incidents.</para>
+	/// <para>The time the issue began, or null when it is unknown.</para>
 	/// </summary>
 	[JsonPropertyName("start_time")]
 	public DateTimeOffset? StartTime { get; init; } = default!;

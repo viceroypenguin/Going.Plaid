@@ -54,13 +54,13 @@ public partial class SignalEvaluateRequest : RequestBase
 	public string? DefaultPaymentMethod { get; set; } = default!;
 
 	/// <summary>
-	/// <para>Details about the end user initiating the transaction (i.e., the account holder). These fields are optional, but strongly recommended to increase the accuracy of results when using Signal Transaction Scores. When using a Balance-only ruleset, if the Signal Addendum has been signed, these fields are ignored; if the Addendum has not been signed, using these fields will result in an error.</para>
+	/// <para>Details about the end user initiating the transaction (i.e., the account holder). These fields are optional, but strongly recommended to increase the accuracy of results when using Signal Transaction Scores. When using a Balance-only ruleset, these fields are ignored.</para>
 	/// </summary>
 	[JsonPropertyName("user")]
 	public Entity.SignalUser? User { get; set; } = default!;
 
 	/// <summary>
-	/// <para>Details about the end user's device. These fields are optional, but strongly recommended to increase the accuracy of results when using Signal Transaction Scores. When using a Balance-only Ruleset, these fields are ignored if the Signal Addendum has been signed; if it has not been signed, using these fields will result in an error.</para>
+	/// <para>Details about the end user's device. These fields are optional, but strongly recommended to increase the accuracy of results when using Signal Transaction Scores. When using a Balance-only ruleset, these fields are ignored.</para>
 	/// </summary>
 	[JsonPropertyName("device")]
 	public Entity.SignalEvaluateDevice? Device { get; set; } = default!;

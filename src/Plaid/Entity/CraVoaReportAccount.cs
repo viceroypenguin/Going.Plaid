@@ -80,7 +80,7 @@ public record CraVoaReportAccount
 	public Entity.OwnershipType? OwnershipType { get; init; } = default!;
 
 	/// <summary>
-	/// <para>A set of fields describing the investments data on an account.</para>
+	/// <para>A set of fields describing the investments data on an account. Its arrays may be empty.</para>
 	/// </summary>
 	[JsonPropertyName("investments")]
 	public Entity.BaseReportInvestments? Investments { get; init; } = default!;

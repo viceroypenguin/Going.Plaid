@@ -34,7 +34,7 @@ public record BankPenaltiesIndicators
 	/// <para>Detailed categories view of all the transactions that fall into the <c>BANK_PENALTIES</c> credit category within the given time window, across all the accounts in the report.</para>
 	/// </summary>
 	[JsonPropertyName("category_details")]
-	public IReadOnlyList<Entity.CategoryExpenses>? CategoryDetails { get; init; } = default!;
+	public IReadOnlyList<Entity.CategoryExpenses> CategoryDetails { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The total number of transactions that fall into the <c>BANK_PENALTIES</c> credit category, across all the accounts in the report.</para>
@@ -46,7 +46,7 @@ public record BankPenaltiesIndicators
 	/// <para>The monthly summaries of the transactions that fall into the <c>BANK_PENALTIES</c> credit category within the given time window, across all the accounts in the report.</para>
 	/// </summary>
 	[JsonPropertyName("monthly_summaries")]
-	public IReadOnlyList<Entity.MonthlySummary>? MonthlySummaries { get; init; } = default!;
+	public IReadOnlyList<Entity.MonthlySummary> MonthlySummaries { get; init; } = default!;
 
 	/// <summary>
 	/// <para>The number of days since the last transaction that falls into the <c>BANK_PENALTIES</c> credit category, across all the accounts in the report.</para>
